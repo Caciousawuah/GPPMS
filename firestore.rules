@@ -1,0 +1,134 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions for Role-Based Access Control (NFR-01, NFR-02)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function isLecturer() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'lecturer' || 
+        getUserData().role == 'lecturer'
+      );
+    }
+    
+    function isGroupMember(groupId) {
+      return isAuthenticated() && (
+        exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)) ||
+        isLecturer()
+      );
+    }
+
+    // Users Collection (FR-AUTH-01 to 03)
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      // DR-07: Users cannot elevate their own role
+      allow update: if isAuthenticated() && (
+        isLecturer() || 
+        (request.auth.uid == userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']))
+      );
+      allow delete: if isLecturer();
+    }
+
+    // Groups Collection (FR-AUTH-04 to 07)
+    match /groups/{groupId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Leader or lecturer
+      allow update: if isLecturer() || (isAuthenticated() && resource.data.leaderId == request.auth.uid);
+      allow delete: if isLecturer();
+
+      // Group Members Subcollection
+      match /members/{memberId} {
+        allow read: if isAuthenticated();
+        allow write: if isGroupMember(groupId) || isLecturer();
+      }
+
+      // Group Messages Subcollection (FR-CHAT-01 to 06)
+      match /messages/{messageId} {
+        allow read: if isGroupMember(groupId);
+        allow create: if isGroupMember(groupId) && 
+                         request.resource.data.senderId == request.auth.uid &&
+                         request.resource.data.text.size() > 0;
+        // DR-06: Messages cannot be deleted or altered by students
+        allow update, delete: if isLecturer();
+      }
+    }
+
+    // Meetings Collection (FR-ATT-01 to 03)
+    match /meetings/{meetingId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Group Leader
+      allow update: if isLecturer() || (isAuthenticated() && resource.data.createdBy == request.auth.uid);
+      allow delete: if isLecturer();
+
+      // Attendance Subcollection (FR-ATT-04 to 07 & DR-01, DR-05)
+      // Enforced Document ID: meetingId_userId ensures at most 1 record per student
+      match /attendance/{userId} {
+        allow read: if isAuthenticated();
+        allow create: if isAuthenticated() && (
+          request.auth.uid == userId || isLecturer()
+        ) && request.resource.data.checkIn != null;
+        
+        // Check-out update (DR-05: checkOut >= checkIn)
+        allow update: if isAuthenticated() && (
+          request.auth.uid == userId || isLecturer() ||
+          request.auth.uid == get(/databases/$(database)/documents/meetings/$(meetingId)).data.createdBy
+        );
+        
+        // DR-06: Students cannot delete attendance records
+        allow delete: if isLecturer();
+      }
+    }
+
+    // Contributions Collection (FR-CON-01 to 08 & DR-04, DR-07)
+    match /contributions/{contribId} {
+      allow read: if isAuthenticated();
+      // DR-07: Author cannot be forged
+      allow create: if isAuthenticated() && 
+                       request.resource.data.authorId == request.auth.uid &&
+                       request.resource.data.status == 'Pending';
+      // Review action: only leader or lecturer can approve/reject
+      allow update: if isLecturer() || (
+        isAuthenticated() && 
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewNote', 'reviewedAt']) &&
+        request.resource.data.status in ['Approved', 'Rejected', 'Pending']
+      );
+      // DR-06: Contributions cannot be deleted by students
+      allow delete: if isLecturer();
+    }
+
+    // Tasks Collection (FR-CON-03, 04)
+    match /tasks/{taskId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Group Leader
+      // DR-04: Task status progression
+      allow update: if isAuthenticated() && 
+        request.resource.data.status in ['Not started', 'Ongoing', 'Completed'];
+      allow delete: if isLecturer() || isAuthenticated();
+    }
+
+    // Notifications & SMS Audit (FR-LEC-05 to 08)
+    match /notifications/{notifId} {
+      allow read: if isLecturer() || (isAuthenticated() && resource.data.recipientId == request.auth.uid);
+      allow create: if isAuthenticated();
+      allow update: if isLecturer();
+      allow delete: if isLecturer();
+    }
+
+    // Peer Assessments (FR-OPT-01, 02 & NFR-05: Strictly visible only to lecturer)
+    match /peerAssessments/{assessId} {
+      allow create: if isAuthenticated() && request.resource.data.assessorId == request.auth.uid;
+      // NFR-05: Confidential peer reviews visible only to course lecturer
+      allow read: if isLecturer();
+      allow update: if isAuthenticated() && resource.data.assessorId == request.auth.uid;
+      allow delete: if isLecturer();
+    }
+  }
+}

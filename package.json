@@ -1,0 +1,22 @@
+{
+  "name": "gppms",
+  "version": "2.0.0",
+  "description": "Group Project Participation and Monitoring System - Web-based accountability and collaboration platform",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "gppms",
+    "student-collaboration",
+    "attendance",
+    "contribution-tracking",
+    "firebase",
+    "software-engineering"
+  ],
+  "author": "Awuah Cacious Atta",
+  "license": "ISC"
+}
