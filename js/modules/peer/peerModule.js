@@ -10,7 +10,7 @@ export class PeerModule {
 
   render(container) {
     const isLecturer = this.currentUser.role === 'lecturer';
-    const groupId = this.currentUser.groupId || 'grp-04';
+    const groupId = this.currentUser.groupId || 'grp-43';
     const group = firebaseService.getDoc('groups', groupId);
     const members = firebaseService.getCollection('members', m => m.groupId === groupId);
     const peerRatings = firebaseService.getCollection('peerAssessments', p => p.groupId === groupId);
@@ -141,7 +141,7 @@ export class PeerModule {
         const id = `peer_${this.currentUser.uid}_${peerUid}`;
         const record = {
           id,
-          groupId: this.currentUser.groupId || 'grp-04',
+          groupId: this.currentUser.groupId || 'grp-43',
           assessorId: this.currentUser.uid,
           assessedId: peerUid,
           assessedName: peerName,
@@ -157,3 +157,4 @@ export class PeerModule {
     });
   }
 }
+

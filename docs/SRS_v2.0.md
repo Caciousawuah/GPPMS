@@ -61,3 +61,4 @@ By linking **Attendance** ("Who participated?"), **Contribution** ("What did the
 - **Backend & Cloud Services**: Google Firebase (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Firebase Hosting).
 - **Security**: Granular declarative Firestore & Storage Security Rules.
 - **Local Dev Server**: Zero-dependency built-in Node server (`server.js`).
+

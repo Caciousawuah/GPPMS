@@ -30,3 +30,4 @@ export function isFirebaseConfigured() {
     FIREBASE_CONFIG.projectId !== "gppms-project"
   );
 }
+

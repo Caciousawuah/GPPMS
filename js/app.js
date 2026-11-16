@@ -68,10 +68,11 @@ class App {
           <div class="role-switcher-container">
             <span>🎭 Switch User:</span>
             <select id="header-persona-switcher" class="role-switcher-select">
-              <option value="user-student-a" ${this.currentUser.uid === 'user-student-a' ? 'selected' : ''}>Student A (Leader)</option>
-              <option value="user-student-b" ${this.currentUser.uid === 'user-student-b' ? 'selected' : ''}>Student B</option>
-              <option value="user-student-c" ${this.currentUser.uid === 'user-student-c' ? 'selected' : ''}>Student C</option>
-              <option value="user-student-d" ${this.currentUser.uid === 'user-student-d' ? 'selected' : ''}>Student D</option>
+              <option value="user-awuah-cacious" ${this.currentUser.uid === 'user-awuah-cacious' ? 'selected' : ''}>Awuah Cacious Atta (Leader)</option>
+              <option value="user-rebecca" ${this.currentUser.uid === 'user-rebecca' ? 'selected' : ''}>Kudabakim Rebecca (5240100031)</option>
+              <option value="user-isaac" ${this.currentUser.uid === 'user-isaac' ? 'selected' : ''}>Isaac Ofori (5240100032)</option>
+              <option value="user-fred" ${this.currentUser.uid === 'user-fred' ? 'selected' : ''}>Osei Addo Fred (5240100033)</option>
+              <option value="user-abigail" ${this.currentUser.uid === 'user-abigail' ? 'selected' : ''}>Boateng Adoma Abigail (5240100034)</option>
               <option value="user-lecturer" ${this.currentUser.uid === 'user-lecturer' ? 'selected' : ''}>Dr. Mensah (Lecturer)</option>
             </select>
           </div>
@@ -281,3 +282,4 @@ class App {
 document.addEventListener('DOMContentLoaded', () => {
   new App();
 });
+

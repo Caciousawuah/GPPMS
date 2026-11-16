@@ -9,7 +9,7 @@ export class AttendanceService {
   // FR-ATT-01 & FR-ATT-02: Create meeting with code & QR
   async createMeeting(groupId, title, meetingDate, startTime, leaderUser) {
     const meetingId = 'meet-' + Date.now().toString(36);
-    const code = generateCode('GP4', 4);
+    const code = generateCode('GP43', 4);
     
     // FR-ATT-03: Expiry period 15 minutes from now
     const now = new Date();
@@ -174,3 +174,4 @@ export class AttendanceService {
 }
 
 export const attendanceService = new AttendanceService();
+

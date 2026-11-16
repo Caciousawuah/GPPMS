@@ -12,12 +12,13 @@ The database architecture replaces legacy relational MySQL tables with Google Cl
 Stores profile and authentication claims for all system actors. Document ID equals the Firebase Authentication `uid`.
 ```json
 {
-  "uid": "user-student-a",
-  "name": "Student A (Leader)",
-  "email": "student.a@univ.edu",
+  "uid": "user-awuah-cacious",
+  "name": "Awuah Cacious Atta",
+  "indexNumber": "5240100035",
+  "email": "cacious.atta@univ.edu",
   "role": "leader", // "student" | "leader" | "lecturer"
-  "phone": "+233201112233",
-  "groupId": "grp-04",
+  "phone": "+233201112235",
+  "groupId": "grp-43",
   "createdAt": "2026-11-01T08:00:00Z"
 }
 ```
@@ -26,11 +27,11 @@ Stores profile and authentication claims for all system actors. Document ID equa
 Defines student cohorts and semester project groups.
 ```json
 {
-  "groupId": "grp-04",
-  "groupName": "Group 04 | Systems Analysis & Design",
-  "groupCode": "GP4-SE26",
-  "createdBy": "user-student-a",
-  "leaderId": "user-student-a",
+  "groupId": "grp-43",
+  "groupName": "Group 43 | Systems Analysis & Design (GPPMS)",
+  "groupCode": "GP43-SE26",
+  "createdBy": "user-awuah-cacious",
+  "leaderId": "user-awuah-cacious",
   "lecturerId": "user-lecturer",
   "description": "SE Semester Project: Group Project Participation and Monitoring System",
   "createdAt": "2026-11-01T09:00:00Z"
@@ -41,10 +42,11 @@ Defines student cohorts and semester project groups.
 Associates student users with a specific project group.
 ```json
 {
-  "uid": "user-student-b",
-  "groupId": "grp-04",
-  "name": "Student B",
-  "email": "student.b@univ.edu",
+  "uid": "user-rebecca",
+  "groupId": "grp-43",
+  "name": "Kudabakim Rebecca",
+  "indexNumber": "5240100031",
+  "email": "rebecca.kudabakim@univ.edu",
   "isLeader": false,
   "joinedAt": "2026-11-01T09:05:00Z"
 }
@@ -55,11 +57,11 @@ Real-time group collaboration stream, documents, and meeting announcements.
 ```json
 {
   "messageId": "msg-01",
-  "groupId": "grp-04",
-  "senderId": "user-student-a",
-  "senderName": "Student A (Leader)",
+  "groupId": "grp-43",
+  "senderId": "user-awuah-cacious",
+  "senderName": "Awuah Cacious Atta (Leader)",
   "senderRole": "leader",
-  "text": "Meeting at 10:00 on Friday. Please check in on time using the QR code.",
+  "text": "Welcome team to Group 43! Meeting at 10:00 on Friday. Please check in with the QR code on time.",
   "attachmentUrl": null,
   "isAnnouncement": true,
   "createdAt": "2026-11-12T09:30:00Z"
@@ -175,3 +177,4 @@ Confidential 1-to-1 peer reviews (FR-OPT-01). Enforced by Security Rules to be v
 4. **DR-05 (Temporal Order)**: `checkOut >= checkIn`.
 5. **DR-06 (Non-Deletable Records)**: Students cannot delete attendance logs or contributions.
 6. **DR-07 (Role & Author Immutability)**: Authorship and role cannot be altered by students.
+

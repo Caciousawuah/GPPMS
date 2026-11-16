@@ -299,3 +299,4 @@ export function renderQRCodeSVG(text, containerElement, size = 220) {
     }
   }
 }
+

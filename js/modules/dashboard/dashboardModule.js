@@ -11,14 +11,14 @@ export class DashboardModule {
   }
 
   render(container) {
-    const groupId = this.currentUser.groupId || 'grp-04';
+    const groupId = this.currentUser.groupId || 'grp-43';
     const group = firebaseService.getDoc('groups', groupId);
     const stats = reportService.getGroupParticipationStats(groupId);
     const myStats = stats.memberStats.find(m => m.uid === this.currentUser.uid) || {
-      attendanceRate: 92,
-      completedTasks: 4,
-      totalTasks: 6,
-      totalContributions: 11
+      attendanceRate: 95,
+      completedTasks: 5,
+      totalTasks: 5,
+      totalContributions: 5
     };
 
     const myTasks = firebaseService.getCollection('tasks', t => t.groupId === groupId);
@@ -30,7 +30,8 @@ export class DashboardModule {
         <div>
           <h1 class="welcome-title">Welcome back, ${escapeHtml(this.currentUser.name)}</h1>
           <div class="welcome-group">
-            <span>📚 ${escapeHtml(group?.groupName || 'Group 04 | Systems Analysis & Design')}</span>
+            <span>📚 ${escapeHtml(group?.groupName || 'Group 43 | Systems Analysis & Design (GPPMS)')}</span>
+            ${this.currentUser.indexNumber ? `<span>&bull;</span> <span>Index: <strong>${escapeHtml(this.currentUser.indexNumber)}</strong></span>` : ''}
             <span>&bull;</span>
             <span class="badge ${this.currentUser.role === 'leader' ? 'badge-warning' : 'badge-primary'}">
               ${this.currentUser.role === 'leader' ? 'Group Leader' : 'Student Member'}
@@ -173,3 +174,4 @@ export class DashboardModule {
     });
   }
 }
+

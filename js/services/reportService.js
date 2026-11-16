@@ -41,6 +41,7 @@ export class ReportService {
       return {
         uid: member.uid,
         name: member.name,
+        indexNumber: member.indexNumber || '-',
         email: member.email,
         isLeader: member.isLeader,
         attendedCount,
@@ -80,6 +81,7 @@ export class ReportService {
     const stats = this.getGroupParticipationStats(groupId);
     const headers = [
       'Student Name',
+      'Index Number',
       'Email',
       'Role',
       'Attendance Count',
@@ -94,6 +96,7 @@ export class ReportService {
 
     const rows = stats.memberStats.map(m => [
       `"${m.name}"`,
+      `"${m.indexNumber}"`,
       `"${m.email}"`,
       m.isLeader ? '"Group Leader"' : '"Member"',
       m.attendedCount,
@@ -118,3 +121,4 @@ export class ReportService {
 }
 
 export const reportService = new ReportService();
+

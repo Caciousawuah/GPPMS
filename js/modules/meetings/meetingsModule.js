@@ -21,7 +21,7 @@ export class MeetingsModule {
     this.destroy();
     const isLeader = this.currentUser.role === 'leader';
     const isLecturer = this.currentUser.role === 'lecturer';
-    const groupId = this.currentUser.groupId || 'grp-04';
+    const groupId = this.currentUser.groupId || 'grp-43';
     const meetings = firebaseService.getCollection('meetings', m => m.groupId === groupId)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
@@ -221,7 +221,7 @@ export class MeetingsModule {
       const time = container.querySelector('#input-meeting-time').value;
 
       try {
-        await attendanceService.createMeeting(this.currentUser.groupId || 'grp-04', title, date, time, this.currentUser);
+        await attendanceService.createMeeting(this.currentUser.groupId || 'grp-43', title, date, time, this.currentUser);
         closeModal('modal-create-meeting');
         showToast('Meeting started! Temporary QR and access code active.', 'success');
         this.render(container);
@@ -349,3 +349,4 @@ export class MeetingsModule {
     });
   }
 }
+

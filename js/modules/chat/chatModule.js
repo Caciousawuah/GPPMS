@@ -18,7 +18,7 @@ export class ChatModule {
 
   render(container) {
     this.destroy();
-    const groupId = this.currentUser.groupId || 'grp-04';
+    const groupId = this.currentUser.groupId || 'grp-43';
     const group = firebaseService.getDoc('groups', groupId);
     const isLeader = this.currentUser.role === 'leader';
     const isLecturer = this.currentUser.role === 'lecturer';
@@ -140,3 +140,4 @@ export class ChatModule {
     });
   }
 }
+

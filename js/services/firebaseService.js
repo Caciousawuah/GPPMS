@@ -1,12 +1,12 @@
 // Firebase & Storage Service Layer
-// Supports Dual-Mode: Live Google Firebase SDK + Reactive Local Data Store
+// Group 43 Cohort Architecture: Awuah Cacious Atta, Kudabakim Rebecca, Isaac Ofori, Osei Addo Fred, Boateng Adoma Abigail
 
 import { FIREBASE_CONFIG, isFirebaseConfigured, APP_CONFIG } from '../config.js';
 
 class DataStore {
   constructor() {
-    this.storageKey = 'GPPMS_DATABASE_V2';
-    this.authKey = 'GPPMS_AUTH_CURRENT_USER';
+    this.storageKey = 'GPPMS_DATABASE_V2_GRP43';
+    this.authKey = 'GPPMS_AUTH_CURRENT_USER_GRP43';
     this.listeners = new Map();
     this.loadInitialData();
   }
@@ -52,10 +52,8 @@ class DataStore {
       this.listeners.set(path, new Set());
     }
     this.listeners.get(path).add(callback);
-    // Initial call
     callback(this.getCollectionData(path));
 
-    // Return unsubscribe function
     return () => {
       if (this.listeners.has(path)) {
         this.listeners.get(path).delete(callback);
@@ -74,49 +72,54 @@ class DataStore {
 
     this.db = {
       users: {
-        'user-student-a': {
-          uid: 'user-student-a',
-          name: 'Student A (Leader)',
-          email: 'student.a@univ.edu',
+        'user-awuah-cacious': {
+          uid: 'user-awuah-cacious',
+          name: 'Awuah Cacious Atta',
+          indexNumber: '5240100035',
+          email: 'cacious.atta@univ.edu',
           role: 'leader',
-          phone: '+233201112233',
-          groupId: 'grp-04',
+          phone: '+233201112235',
+          groupId: 'grp-43',
           createdAt: '2026-11-01T08:00:00Z'
         },
-        'user-student-b': {
-          uid: 'user-student-b',
-          name: 'Student B',
-          email: 'student.b@univ.edu',
+        'user-rebecca': {
+          uid: 'user-rebecca',
+          name: 'Kudabakim Rebecca',
+          indexNumber: '5240100031',
+          email: 'rebecca.kudabakim@univ.edu',
           role: 'student',
-          phone: '+233202223344',
-          groupId: 'grp-04',
+          phone: '+233201112231',
+          groupId: 'grp-43',
           createdAt: '2026-11-01T08:05:00Z'
         },
-        'user-student-c': {
-          uid: 'user-student-c',
-          name: 'Student C',
-          email: 'student.c@univ.edu',
+        'user-isaac': {
+          uid: 'user-isaac',
+          name: 'Isaac Ofori',
+          indexNumber: '5240100032',
+          email: 'isaac.ofori@univ.edu',
           role: 'student',
-          phone: '+233203334455',
-          groupId: 'grp-04',
+          phone: '+233201112232',
+          groupId: 'grp-43',
           createdAt: '2026-11-01T08:10:00Z'
         },
-        'user-student-d': {
-          uid: 'user-student-d',
-          name: 'Student D',
-          email: 'student.d@univ.edu',
+        'user-fred': {
+          uid: 'user-fred',
+          name: 'Osei Addo Fred',
+          indexNumber: '5240100033',
+          email: 'fred.osei@univ.edu',
           role: 'student',
-          phone: '+233204445566',
-          groupId: 'grp-04',
+          phone: '+233201112233',
+          groupId: 'grp-43',
           createdAt: '2026-11-01T08:15:00Z'
         },
-        'user-student-e': {
-          uid: 'user-student-e',
-          name: 'Student E',
-          email: 'student.e@univ.edu',
+        'user-abigail': {
+          uid: 'user-abigail',
+          name: 'Boateng Adoma Abigail',
+          indexNumber: '5240100034',
+          email: 'abigail.boateng@univ.edu',
           role: 'student',
-          phone: '+233205556677',
-          groupId: 'grp-04',
+          phone: '+233201112234',
+          groupId: 'grp-43',
           createdAt: '2026-11-01T08:20:00Z'
         },
         'user-lecturer': {
@@ -130,12 +133,12 @@ class DataStore {
       },
 
       groups: {
-        'grp-04': {
-          groupId: 'grp-04',
-          groupName: 'Group 04 | Systems Analysis & Design',
-          groupCode: 'GP4-SE26',
-          createdBy: 'user-student-a',
-          leaderId: 'user-student-a',
+        'grp-43': {
+          groupId: 'grp-43',
+          groupName: 'Group 43 | Systems Analysis & Design (GPPMS)',
+          groupCode: 'GP43-SE26',
+          createdBy: 'user-awuah-cacious',
+          leaderId: 'user-awuah-cacious',
           lecturerId: 'user-lecturer',
           description: 'SE Semester Project: Group Project Participation and Monitoring System',
           createdAt: '2026-11-01T09:00:00Z'
@@ -158,15 +161,6 @@ class DataStore {
           lecturerId: 'user-lecturer',
           createdAt: '2026-11-01T09:00:00Z'
         },
-        'grp-09': {
-          groupId: 'grp-09',
-          groupName: 'Group 09 | Alumni Mentorship Network',
-          groupCode: 'GP9-AM26',
-          createdBy: 'user-lecturer',
-          leaderId: null,
-          lecturerId: 'user-lecturer',
-          createdAt: '2026-11-01T09:00:00Z'
-        },
         'grp-12': {
           groupId: 'grp-12',
           groupName: 'Group 12 | Campus Shuttle GPS Tracker',
@@ -179,34 +173,34 @@ class DataStore {
       },
 
       members: {
-        'grp-04_user-student-a': { uid: 'user-student-a', groupId: 'grp-04', name: 'Student A', email: 'student.a@univ.edu', isLeader: true, joinedAt: '2026-11-01T09:00:00Z' },
-        'grp-04_user-student-b': { uid: 'user-student-b', groupId: 'grp-04', name: 'Student B', email: 'student.b@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:05:00Z' },
-        'grp-04_user-student-c': { uid: 'user-student-c', groupId: 'grp-04', name: 'Student C', email: 'student.c@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:10:00Z' },
-        'grp-04_user-student-d': { uid: 'user-student-d', groupId: 'grp-04', name: 'Student D', email: 'student.d@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:15:00Z' },
-        'grp-04_user-student-e': { uid: 'user-student-e', groupId: 'grp-04', name: 'Student E', email: 'student.e@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:20:00Z' }
+        'grp-43_user-awuah-cacious': { uid: 'user-awuah-cacious', groupId: 'grp-43', name: 'Awuah Cacious Atta', indexNumber: '5240100035', email: 'cacious.atta@univ.edu', isLeader: true, joinedAt: '2026-11-01T09:00:00Z' },
+        'grp-43_user-rebecca': { uid: 'user-rebecca', groupId: 'grp-43', name: 'Kudabakim Rebecca', indexNumber: '5240100031', email: 'rebecca.kudabakim@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:05:00Z' },
+        'grp-43_user-isaac': { uid: 'user-isaac', groupId: 'grp-43', name: 'Isaac Ofori', indexNumber: '5240100032', email: 'isaac.ofori@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:10:00Z' },
+        'grp-43_user-fred': { uid: 'user-fred', groupId: 'grp-43', name: 'Osei Addo Fred', indexNumber: '5240100033', email: 'fred.osei@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:15:00Z' },
+        'grp-43_user-abigail': { uid: 'user-abigail', groupId: 'grp-43', name: 'Boateng Adoma Abigail', indexNumber: '5240100034', email: 'abigail.boateng@univ.edu', isLeader: false, joinedAt: '2026-11-01T09:20:00Z' }
       },
 
       meetings: {
         'meet-05': {
           meetingId: 'meet-05',
-          groupId: 'grp-04',
-          title: 'Meeting 5: System Architecture & Data Design',
+          groupId: 'grp-43',
+          title: 'Meeting 5: Architecture & Data Model Design',
           meetingDate: pastMeetingDate,
           startTime: '10:00',
           endTime: '11:30',
-          code: 'GP4-5ARC',
+          code: 'GP43-5ARC',
           codeExpiresAt: '2026-11-12T10:15:00Z',
           status: 'Ended',
           createdAt: '2026-11-12T09:55:00Z'
         },
         'meet-06': {
           meetingId: 'meet-06',
-          groupId: 'grp-04',
+          groupId: 'grp-43',
           title: 'Meeting 6: Requirements Review & Sprint Planning',
           meetingDate: now.toISOString().split('T')[0],
           startTime: '10:00',
           endTime: '11:45',
-          code: 'GP4-7K2M',
+          code: 'GP43-7K2M',
           codeExpiresAt: expiryTime,
           status: 'Open',
           createdAt: now.toISOString()
@@ -215,73 +209,73 @@ class DataStore {
 
       attendance: {
         // Enforced key: meetingId_userId (DR-01 / FR-ATT-07)
-        'meet-05_user-student-a': {
-          id: 'meet-05_user-student-a',
+        'meet-05_user-awuah-cacious': {
+          id: 'meet-05_user-awuah-cacious',
           meetingId: 'meet-05',
-          groupId: 'grp-04',
-          userId: 'user-student-a',
-          userName: 'Student A',
+          groupId: 'grp-43',
+          userId: 'user-awuah-cacious',
+          userName: 'Awuah Cacious Atta',
           checkIn: '2026-11-12T10:02:00Z',
           checkOut: '2026-11-12T11:30:00Z',
           selfieUrl: null
         },
-        'meet-05_user-student-b': {
-          id: 'meet-05_user-student-b',
+        'meet-05_user-rebecca': {
+          id: 'meet-05_user-rebecca',
           meetingId: 'meet-05',
-          groupId: 'grp-04',
-          userId: 'user-student-b',
-          userName: 'Student B',
+          groupId: 'grp-43',
+          userId: 'user-rebecca',
+          userName: 'Kudabakim Rebecca',
           checkIn: '2026-11-12T10:05:00Z',
           checkOut: '2026-11-12T11:28:00Z',
           selfieUrl: null
         },
-        'meet-05_user-student-c': {
-          id: 'meet-05_user-student-c',
+        'meet-05_user-isaac': {
+          id: 'meet-05_user-isaac',
           meetingId: 'meet-05',
-          groupId: 'grp-04',
-          userId: 'user-student-c',
-          userName: 'Student C',
+          groupId: 'grp-43',
+          userId: 'user-isaac',
+          userName: 'Isaac Ofori',
           checkIn: '2026-11-12T10:07:00Z',
           checkOut: '2026-11-12T11:30:00Z',
           selfieUrl: null
         },
-        'meet-05_user-student-e': {
-          id: 'meet-05_user-student-e',
+        'meet-05_user-abigail': {
+          id: 'meet-05_user-abigail',
           meetingId: 'meet-05',
-          groupId: 'grp-04',
-          userId: 'user-student-e',
-          userName: 'Student E',
-          checkIn: '2026-11-12T10:12:00Z',
+          groupId: 'grp-43',
+          userId: 'user-abigail',
+          userName: 'Boateng Adoma Abigail',
+          checkIn: '2026-11-12T10:10:00Z',
           checkOut: '2026-11-12T11:25:00Z',
           selfieUrl: null
         },
-        // Live check-ins for active meeting 6
-        'meet-06_user-student-a': {
-          id: 'meet-06_user-student-a',
+        // Live arrivals for active meeting 6
+        'meet-06_user-awuah-cacious': {
+          id: 'meet-06_user-awuah-cacious',
           meetingId: 'meet-06',
-          groupId: 'grp-04',
-          userId: 'user-student-a',
-          userName: 'Student A',
+          groupId: 'grp-43',
+          userId: 'user-awuah-cacious',
+          userName: 'Awuah Cacious Atta',
           checkIn: new Date(now.getTime() - 25 * 60 * 1000).toISOString(),
           checkOut: null,
           selfieUrl: null
         },
-        'meet-06_user-student-b': {
-          id: 'meet-06_user-student-b',
+        'meet-06_user-rebecca': {
+          id: 'meet-06_user-rebecca',
           meetingId: 'meet-06',
-          groupId: 'grp-04',
-          userId: 'user-student-b',
-          userName: 'Student B',
+          groupId: 'grp-43',
+          userId: 'user-rebecca',
+          userName: 'Kudabakim Rebecca',
           checkIn: new Date(now.getTime() - 22 * 60 * 1000).toISOString(),
           checkOut: null,
           selfieUrl: null
         },
-        'meet-06_user-student-c': {
-          id: 'meet-06_user-student-c',
+        'meet-06_user-isaac': {
+          id: 'meet-06_user-isaac',
           meetingId: 'meet-06',
-          groupId: 'grp-04',
-          userId: 'user-student-c',
-          userName: 'Student C',
+          groupId: 'grp-43',
+          userId: 'user-isaac',
+          userName: 'Isaac Ofori',
           checkIn: new Date(now.getTime() - 19 * 60 * 1000).toISOString(),
           checkOut: null,
           selfieUrl: null
@@ -291,50 +285,50 @@ class DataStore {
       tasks: {
         'task-01': {
           taskId: 'task-01',
-          groupId: 'grp-04',
-          assignedTo: 'user-student-a',
-          assignedToName: 'Student A',
-          title: 'Introduction & Problem Formulation',
+          groupId: 'grp-43',
+          assignedTo: 'user-awuah-cacious',
+          assignedToName: 'Awuah Cacious Atta',
+          title: 'SRS v2.0 Specification & Architecture Design',
           deadline: '2026-11-12',
           status: 'Completed',
           createdAt: '2026-11-02T10:00:00Z'
         },
         'task-02': {
           taskId: 'task-02',
-          groupId: 'grp-04',
-          assignedTo: 'user-student-b',
-          assignedToName: 'Student B',
-          title: 'Literature Review & Academic Background',
+          groupId: 'grp-43',
+          assignedTo: 'user-rebecca',
+          assignedToName: 'Kudabakim Rebecca',
+          title: 'Literature Review & Academic Background Search',
           deadline: '2026-11-15',
           status: 'Ongoing',
           createdAt: '2026-11-02T10:00:00Z'
         },
         'task-03': {
           taskId: 'task-03',
-          groupId: 'grp-04',
-          assignedTo: 'user-student-c',
-          assignedToName: 'Student C',
-          title: 'System Design & UML Diagrams',
+          groupId: 'grp-43',
+          assignedTo: 'user-isaac',
+          assignedToName: 'Isaac Ofori',
+          title: 'UML Use Case & Firestore Collection Schema',
           deadline: '2026-11-18',
           status: 'Completed',
           createdAt: '2026-11-02T10:00:00Z'
         },
         'task-04': {
           taskId: 'task-04',
-          groupId: 'grp-04',
-          assignedTo: 'user-student-d',
-          assignedToName: 'Student D',
-          title: 'Testing Plan & Test Cases Execution',
+          groupId: 'grp-43',
+          assignedTo: 'user-fred',
+          assignedToName: 'Osei Addo Fred',
+          title: 'Testing Scenarios & Test Suite Setup',
           deadline: '2026-11-22',
-          status: 'Not started',
+          status: 'Ongoing',
           createdAt: '2026-11-02T10:00:00Z'
         },
         'task-05': {
           taskId: 'task-05',
-          groupId: 'grp-04',
-          assignedTo: 'user-student-e',
-          assignedToName: 'Student E',
-          title: 'Presentation Slides & Visual Pitch',
+          groupId: 'grp-43',
+          assignedTo: 'user-abigail',
+          assignedToName: 'Boateng Adoma Abigail',
+          title: 'Frontend UI Components & Presentation Slides',
           deadline: '2026-11-25',
           status: 'Ongoing',
           createdAt: '2026-11-02T10:00:00Z'
@@ -344,116 +338,131 @@ class DataStore {
       contributions: {
         'contrib-01': {
           contributionId: 'contrib-01',
-          groupId: 'grp-04',
+          groupId: 'grp-43',
           meetingId: 'meet-05',
-          authorId: 'user-student-a',
-          authorName: 'Student A',
-          title: 'Drafted the introduction chapter',
-          description: 'Compiled university problem statement and scope of group project participation on campus.',
-          fileName: 'intro.docx',
-          fileUrl: '#mock-file-intro.docx',
+          authorId: 'user-awuah-cacious',
+          authorName: 'Awuah Cacious Atta',
+          title: 'Authored SRS v2.0 Architecture Documentation',
+          description: 'Compiled university problem statement, serverless Firebase architecture, and 3-tier mapping.',
+          fileName: 'srs_v2.docx',
+          fileUrl: '#mock-file-srs_v2.docx',
           status: 'Approved',
           createdAt: '2026-11-12T11:40:00Z',
-          reviewedBy: 'user-student-a',
-          reviewNote: 'Well aligned with academic criteria.'
+          reviewedBy: 'Awuah Cacious Atta',
+          reviewNote: 'Approved. Meets academic criteria.'
         },
         'contrib-02': {
           contributionId: 'contrib-02',
-          groupId: 'grp-04',
+          groupId: 'grp-43',
           meetingId: 'meet-05',
-          authorId: 'user-student-b',
-          authorName: 'Student B',
-          title: 'Collected 6 research sources',
-          description: 'Researched peer review assessment models and modern attendance tracking systems.',
-          fileName: 'refs.pdf',
-          fileUrl: '#mock-file-refs.pdf',
-          status: 'Pending',
+          authorId: 'user-rebecca',
+          authorName: 'Kudabakim Rebecca',
+          title: 'Collected 6 Academic Literature Sources',
+          description: 'Researched peer review assessment models, group mark disparities, and modern attendance tracking.',
+          fileName: 'lit_review.pdf',
+          fileUrl: '#mock-file-lit_review.pdf',
+          status: 'Approved',
           createdAt: '2026-11-12T12:00:00Z',
-          reviewedBy: null,
-          reviewNote: null
+          reviewedBy: 'Awuah Cacious Atta',
+          reviewNote: 'Strong references on accountability.'
         },
         'contrib-03': {
           contributionId: 'contrib-03',
-          groupId: 'grp-04',
+          groupId: 'grp-43',
           meetingId: 'meet-05',
-          authorId: 'user-student-c',
-          authorName: 'Student C',
-          title: 'Designed use case diagram',
-          description: 'Drew complete Actor & Use Case interaction diagram for Student, Leader, and Lecturer roles.',
-          fileName: 'usecase.png',
-          fileUrl: '#mock-file-usecase.png',
+          authorId: 'user-isaac',
+          authorName: 'Isaac Ofori',
+          title: 'Designed Use Case & Entity Relationship Diagrams',
+          description: 'Created Actor interaction diagrams for Student, Leader, and Lecturer with Firestore document mappings.',
+          fileName: 'diagrams.png',
+          fileUrl: '#mock-file-diagrams.png',
           status: 'Approved',
           createdAt: '2026-11-12T12:15:00Z',
-          reviewedBy: 'user-student-a',
+          reviewedBy: 'Awuah Cacious Atta',
           reviewNote: 'Clear separation of responsibilities.'
         },
         'contrib-04': {
           contributionId: 'contrib-04',
-          groupId: 'grp-04',
+          groupId: 'grp-43',
           meetingId: 'meet-05',
-          authorId: 'user-student-d',
-          authorName: 'Student D',
-          title: 'Proposed database changes',
-          description: 'Suggested removing checkOut column from attendance.',
-          fileName: 'notes.txt',
-          fileUrl: '#mock-file-notes.txt',
-          status: 'Rejected',
-          createdAt: '2026-11-12T12:30:00Z',
-          reviewedBy: 'user-student-a',
-          reviewNote: 'Check-out time is mandatory in SRS v2.0 for duration tracking.'
+          authorId: 'user-abigail',
+          authorName: 'Boateng Adoma Abigail',
+          title: 'Designed Student & Lecturer UI Wireframes',
+          description: 'Created mobile-responsive wireframes for student check-in handset and lecturer dashboard charts.',
+          fileName: 'ui_mockup.png',
+          fileUrl: '#mock-file-ui_mockup.png',
+          status: 'Approved',
+          createdAt: '2026-11-12T12:20:00Z',
+          reviewedBy: 'Awuah Cacious Atta',
+          reviewNote: 'Clean card layout aligned with project requirements.'
+        },
+        'contrib-05': {
+          contributionId: 'contrib-05',
+          groupId: 'grp-43',
+          meetingId: 'meet-05',
+          authorId: 'user-fred',
+          authorName: 'Osei Addo Fred',
+          title: 'Drafted Verification Test Matrix',
+          description: 'Outlined test cases for code expiry, duplicate prevention, and SMS trigger handling.',
+          fileName: 'test_matrix.xlsx',
+          fileUrl: '#mock-file-test_matrix.xlsx',
+          status: 'Pending',
+          createdAt: '2026-11-12T12:35:00Z',
+          reviewedBy: null,
+          reviewNote: null
         }
       },
 
       messages: {
         'msg-01': {
           messageId: 'msg-01',
-          groupId: 'grp-04',
-          senderId: 'user-student-a',
-          senderName: 'Student A (Leader)',
-          text: 'Meeting at 10:00 on Friday. Please check in on time using the QR code.',
+          groupId: 'grp-43',
+          senderId: 'user-awuah-cacious',
+          senderName: 'Awuah Cacious Atta (Leader)',
+          text: 'Welcome team to Group 43! Meeting at 10:00 on Friday. Please check in with the QR code on time.',
           attachmentUrl: null,
           isAnnouncement: true,
           createdAt: '2026-11-12T09:30:00Z'
         },
         'msg-02': {
           messageId: 'msg-02',
-          groupId: 'grp-04',
-          senderId: 'user-student-b',
-          senderName: 'Student B',
-          text: 'I have uploaded the research notes to the contribution tracker.',
+          groupId: 'grp-43',
+          senderId: 'user-rebecca',
+          senderName: 'Kudabakim Rebecca',
+          text: 'I have uploaded the literature review references to the contribution tracker.',
           attachmentUrl: null,
           isAnnouncement: false,
           createdAt: '2026-11-12T12:05:00Z'
         },
         'msg-03': {
           messageId: 'msg-03',
-          groupId: 'grp-04',
-          senderId: 'user-student-c',
-          senderName: 'Student C',
-          text: 'Use case diagram is ready for review. Check out usecase.png in contributions.',
+          groupId: 'grp-43',
+          senderId: 'user-isaac',
+          senderName: 'Isaac Ofori',
+          text: 'Use case diagram and data model are ready for review. Check out diagrams.png in contributions.',
           attachmentUrl: null,
           isAnnouncement: false,
           createdAt: '2026-11-12T12:20:00Z'
         },
         'msg-04': {
           messageId: 'msg-04',
-          groupId: 'grp-04',
-          senderId: 'user-student-a',
-          senderName: 'Student A (Leader)',
-          text: 'Great work! Student D, how is testing going?',
+          groupId: 'grp-43',
+          senderId: 'user-abigail',
+          senderName: 'Boateng Adoma Abigail',
+          text: 'The UI components and dashboard layouts are ready. Great collaboration everyone!',
           attachmentUrl: null,
           isAnnouncement: false,
           createdAt: '2026-11-12T12:25:00Z'
         },
         'msg-05': {
           messageId: 'msg-05',
-          groupId: 'grp-04',
-          senderId: 'user-student-d',
-          senderName: 'Student D',
-          text: 'Starting today, will update the tracker with test scenarios.',
+          groupId: 'grp-43',
+          senderId: 'user-fred',
+          senderName: 'Osei Addo Fred',
+          text: 'Drafted test matrix, will update once Meeting 6 check-ins are concluded.',
           attachmentUrl: null,
           isAnnouncement: false,
-          createdAt: '2026-11-12T12:32:00Z'
+          createdAt: '2026-11-12T12:38:00Z'
         }
       },
 
@@ -461,34 +470,43 @@ class DataStore {
         'notif-01': {
           notificationId: 'notif-01',
           recipientId: 'user-lecturer',
-          message: 'GPPMS ALERT: Student A has joined Group 04\'s meeting at 10:05 AM.',
+          message: 'GPPMS ALERT: Awuah Cacious Atta has joined Group 43\'s meeting at 10:02 AM.',
+          type: 'sms',
+          smsStatus: 'Sent',
+          retryCount: 0,
+          createdAt: '2026-11-12T10:02:00Z'
+        },
+        'notif-02': {
+          notificationId: 'notif-02',
+          recipientId: 'user-lecturer',
+          message: 'GPPMS ALERT: Kudabakim Rebecca has joined Group 43\'s meeting at 10:05 AM.',
           type: 'sms',
           smsStatus: 'Sent',
           retryCount: 0,
           createdAt: '2026-11-12T10:05:00Z'
         },
-        'notif-02': {
-          notificationId: 'notif-02',
+        'notif-03': {
+          notificationId: 'notif-03',
           recipientId: 'user-lecturer',
-          message: 'GPPMS ALERT: Student B has joined Group 04\'s meeting at 10:07 AM.',
+          message: 'GPPMS ALERT: Isaac Ofori has joined Group 43\'s meeting at 10:07 AM.',
           type: 'sms',
           smsStatus: 'Sent',
           retryCount: 0,
           createdAt: '2026-11-12T10:07:00Z'
         },
-        'notif-03': {
-          notificationId: 'notif-03',
-          recipientId: 'user-lecturer',
-          message: 'GPPMS ALERT: Student C has joined Group 04\'s meeting at 10:09 AM.',
-          type: 'sms',
-          smsStatus: 'Sent',
-          retryCount: 0,
-          createdAt: '2026-11-12T10:09:00Z'
-        },
         'notif-04': {
           notificationId: 'notif-04',
           recipientId: 'user-lecturer',
-          message: 'GPPMS ALERT: Student A has left Group 04\'s meeting at 11:30 AM. Duration: 1 hour 25 minutes.',
+          message: 'GPPMS ALERT: Boateng Adoma Abigail has joined Group 43\'s meeting at 10:10 AM.',
+          type: 'sms',
+          smsStatus: 'Sent',
+          retryCount: 0,
+          createdAt: '2026-11-12T10:10:00Z'
+        },
+        'notif-05': {
+          notificationId: 'notif-05',
+          recipientId: 'user-lecturer',
+          message: 'GPPMS ALERT: Awuah Cacious Atta has left Group 43\'s meeting at 11:30 AM. Duration: 1 hour 28 minutes.',
           type: 'sms',
           smsStatus: 'Sent',
           retryCount: 0,
@@ -499,33 +517,43 @@ class DataStore {
       peerAssessments: {
         'peer-01': {
           id: 'peer-01',
-          groupId: 'grp-04',
-          assessorId: 'user-student-a',
-          assessedId: 'user-student-b',
-          assessedName: 'Student B',
+          groupId: 'grp-43',
+          assessorId: 'user-awuah-cacious',
+          assessedId: 'user-rebecca',
+          assessedName: 'Kudabakim Rebecca',
           score: 5,
-          feedback: 'Very proactive with research references and literature review.',
+          feedback: 'Very proactive with research references, literature search and documentation support.',
           createdAt: '2026-11-14T10:00:00Z'
         },
         'peer-02': {
           id: 'peer-02',
-          groupId: 'grp-04',
-          assessorId: 'user-student-a',
-          assessedId: 'user-student-c',
-          assessedName: 'Student C',
+          groupId: 'grp-43',
+          assessorId: 'user-awuah-cacious',
+          assessedId: 'user-isaac',
+          assessedName: 'Isaac Ofori',
           score: 5,
-          feedback: 'Outstanding UML and design artifacts delivered on time.',
+          feedback: 'Outstanding UML and design artifacts delivered strictly on schedule.',
           createdAt: '2026-11-14T10:05:00Z'
         },
         'peer-03': {
           id: 'peer-03',
-          groupId: 'grp-04',
-          assessorId: 'user-student-a',
-          assessedId: 'user-student-d',
-          assessedName: 'Student D',
-          score: 2,
-          feedback: 'Frequently absent from sync meetings, delayed task progress.',
+          groupId: 'grp-43',
+          assessorId: 'user-awuah-cacious',
+          assessedId: 'user-abigail',
+          assessedName: 'Boateng Adoma Abigail',
+          score: 5,
+          feedback: 'Excellent UI designs and responsive wireframes.',
           createdAt: '2026-11-14T10:10:00Z'
+        },
+        'peer-04': {
+          id: 'peer-04',
+          groupId: 'grp-43',
+          assessorId: 'user-awuah-cacious',
+          assessedId: 'user-fred',
+          assessedName: 'Osei Addo Fred',
+          score: 4,
+          feedback: 'Participated in discussions and submitted initial test plan scenarios.',
+          createdAt: '2026-11-14T10:15:00Z'
         }
       }
     };
@@ -588,7 +616,7 @@ export class FirebaseService {
   }
 
   // FR-AUTH: Register individual account
-  async register(name, email, password, role = 'student', phone = '') {
+  async register(name, email, password, role = 'student', phone = '', indexNumber = '') {
     const users = this.store.getCollectionData('users');
     if (users.some(u => u.email.toLowerCase() === email.trim().toLowerCase())) {
       throw new Error('An account with this email address already exists.');
@@ -597,10 +625,11 @@ export class FirebaseService {
     const newUser = {
       uid,
       name: name.trim(),
+      indexNumber: indexNumber.trim(),
       email: email.trim(),
-      role, // 'student' | 'leader' | 'lecturer'
+      role,
       phone: phone.trim(),
-      groupId: null,
+      groupId: 'grp-43',
       createdAt: new Date().toISOString()
     };
     this.store.db.users[uid] = newUser;
@@ -660,7 +689,7 @@ export class FirebaseService {
     if (this.currentUser && this.store.db.users[this.currentUser.uid]) {
       this.setSessionUser(this.store.db.users[this.currentUser.uid]);
     } else {
-      this.setSessionUser(this.store.db.users['user-student-a']);
+      this.setSessionUser(this.store.db.users['user-awuah-cacious']);
     }
   }
 }

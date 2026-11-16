@@ -31,7 +31,7 @@ export class AuthModule {
             <form id="form-login">
               <div class="form-group">
                 <label class="form-label">Email Address</label>
-                <input type="email" id="login-email" class="form-control" required placeholder="e.g. student.a@univ.edu" value="student.a@univ.edu">
+                <input type="email" id="login-email" class="form-control" required placeholder="e.g. cacious.atta@univ.edu" value="cacious.atta@univ.edu">
               </div>
               <div class="form-group">
                 <label class="form-label">Password</label>
@@ -82,10 +82,11 @@ export class AuthModule {
                 Quick Demo Switcher
               </span>
               <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.65rem;">
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-student-a">Student A (Leader)</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-student-b">Student B</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-student-c">Student C</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-student-d">Student D</button>
+                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-awuah-cacious">Awuah Cacious Atta (Leader)</button>
+                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-rebecca">Kudabakim Rebecca</button>
+                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-isaac">Isaac Ofori</button>
+                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-fred">Osei Addo Fred</button>
+                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-abigail">Boateng Adoma Abigail</button>
                 <button type="button" class="btn btn-navy btn-sm demo-switch-btn" data-uid="user-lecturer">Dr. Mensah (Lecturer)</button>
               </div>
             </div>
@@ -177,3 +178,4 @@ export class AuthModule {
     });
   }
 }
+

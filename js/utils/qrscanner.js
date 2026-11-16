@@ -105,3 +105,4 @@ export class QRScanner {
     return canvas.toDataURL('image/jpeg', 0.8);
   }
 }
+

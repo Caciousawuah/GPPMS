@@ -20,7 +20,7 @@ export class AttendanceModule {
 
   render(container) {
     this.destroy();
-    const groupId = this.currentUser.groupId || 'grp-04';
+    const groupId = this.currentUser.groupId || 'grp-43';
     const activeMeeting = firebaseService.getCollection('meetings', m => m.groupId === groupId && m.status === 'Open')[0] || null;
 
     // Check if current user already checked in to active meeting
@@ -284,3 +284,4 @@ export class AttendanceModule {
     });
   }
 }
+

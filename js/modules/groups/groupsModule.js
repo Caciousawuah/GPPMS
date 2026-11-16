@@ -53,6 +53,7 @@ export class GroupsModule {
                 <thead>
                   <tr>
                     <th>Student Name</th>
+                    <th>Index Number</th>
                     <th>Email Address</th>
                     <th>Role in Group</th>
                     <th>Enrolled Date</th>
@@ -65,6 +66,7 @@ export class GroupsModule {
                       <td style="font-weight: 600;">
                         ${escapeHtml(m.name)} ${m.uid === this.currentUser.uid ? '<span class="badge badge-neutral">You</span>' : ''}
                       </td>
+                      <td><code style="font-weight: 700; color: var(--primary-navy);">${escapeHtml(m.indexNumber || '-')}</code></td>
                       <td>${escapeHtml(m.email)}</td>
                       <td>
                         ${m.isLeader 
@@ -238,3 +240,4 @@ export class GroupsModule {
     });
   }
 }
+

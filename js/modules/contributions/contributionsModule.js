@@ -12,7 +12,7 @@ export class ContributionsModule {
   render(container) {
     const isLeader = this.currentUser.role === 'leader';
     const isLecturer = this.currentUser.role === 'lecturer';
-    const groupId = this.currentUser.groupId || 'grp-04';
+    const groupId = this.currentUser.groupId || 'grp-43';
 
     const contributions = firebaseService.getCollection('contributions', c => c.groupId === groupId)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -298,7 +298,7 @@ export class ContributionsModule {
       try {
         await contributionService.submitContribution(
           this.currentUser,
-          this.currentUser.groupId || 'grp-04',
+          this.currentUser.groupId || 'grp-43',
           meetingId,
           title,
           desc,
@@ -321,7 +321,7 @@ export class ContributionsModule {
       const deadline = container.querySelector('#input-task-deadline').value;
 
       try {
-        await contributionService.createTask(this.currentUser.groupId || 'grp-04', memberObj, title, deadline);
+        await contributionService.createTask(this.currentUser.groupId || 'grp-43', memberObj, title, deadline);
         closeModal('modal-assign-task');
         showToast('Task assigned successfully!', 'success');
         this.render(container);
@@ -331,3 +331,4 @@ export class ContributionsModule {
     });
   }
 }
+

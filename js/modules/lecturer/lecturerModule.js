@@ -8,7 +8,7 @@ import { showToast, escapeHtml, openModal, closeModal, formatTime, calculateDura
 export class LecturerModule {
   constructor(currentUser) {
     this.currentUser = currentUser;
-    this.selectedGroupId = 'grp-04';
+    this.selectedGroupId = 'grp-43';
   }
 
   render(container) {
@@ -99,6 +99,7 @@ export class LecturerModule {
                     <div class="attendance-member-meta">
                       <span>
                         ${escapeHtml(m.name)} 
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(${escapeHtml(m.indexNumber)})</span>
                         ${m.isLeader ? '<span class="badge badge-warning" style="font-size: 0.65rem; margin-left: 4px;">Leader</span>' : ''}
                         ${m.isLowParticipation ? '<span class="badge badge-danger" style="font-size: 0.65rem; margin-left: 4px;">At Risk</span>' : ''}
                       </span>
@@ -189,11 +190,11 @@ export class LecturerModule {
                   <td><button class="btn btn-sm btn-outline btn-audit-view" data-desc="Group 01 - 100% attendance recorded.">View</button></td>
                 </tr>
                 <tr>
-                  <td style="font-weight: 600;">Group 04 | Systems Analysis & Design</td>
+                  <td style="font-weight: 600;">Group 43 | Systems Analysis &amp; Design (GPPMS)</td>
                   <td>12 Nov 2026</td>
                   <td><span class="badge badge-success">4 / 5 (80%)</span></td>
                   <td><span class="badge badge-neutral">Ended</span></td>
-                  <td><button class="btn btn-sm btn-primary btn-audit-view" data-desc="Group 04 - Student A, B, C, E present. Student D absent.">View</button></td>
+                  <td><button class="btn btn-sm btn-primary btn-audit-view" data-desc="Group 43 - Awuah Cacious Atta, Rebecca, Isaac, Abigail present. Fred absent.">View</button></td>
                 </tr>
                 <tr>
                   <td style="font-weight: 600;">Group 07 | Campus E-Library Hub</td>
@@ -248,6 +249,7 @@ export class LecturerModule {
               <thead>
                 <tr>
                   <th>Student Name</th>
+                  <th>Index Number</th>
                   <th>Attendance %</th>
                   <th>Approved Work</th>
                   <th>Completed Tasks</th>
@@ -259,6 +261,7 @@ export class LecturerModule {
                 ${stats.memberStats.map(m => `
                   <tr>
                     <td style="font-weight: 600;">${escapeHtml(m.name)}</td>
+                    <td><code>${escapeHtml(m.indexNumber)}</code></td>
                     <td>${m.attendanceRate}%</td>
                     <td>${m.approvedContribs} items</td>
                     <td>${m.completedTasks} / ${m.totalTasks}</td>
@@ -327,3 +330,4 @@ export class LecturerModule {
     });
   }
 }
+

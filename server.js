@@ -63,9 +63,10 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, () => {
   console.log(`====================================================`);
   console.log(`  GPPMS Web Application v2.0 is running!`);
-  console.log(`  Local Server URL: http://127.0.0.1:${PORT}`);
+  console.log(`  Local Server URL: http://localhost:${PORT}`);
+  console.log(`  IP Server URL:    http://127.0.0.1:${PORT}`);
   console.log(`====================================================`);
 });

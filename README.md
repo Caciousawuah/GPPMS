@@ -91,10 +91,21 @@ The server will start at:
 http://localhost:3000
 ```
 
-### 2. Immediate Interactive Testing (Demo Personas)
-The application includes a pre-loaded seed dataset matching the proposal specifications (Group 04 | Systems Analysis & Design). You can instantly switch between system personas using the dropdown menu in the top bar:
-- **Student A (Leader)**: Start meetings, generate QR codes, approve contributions, assign tasks, and post announcements.
-- **Student B / C / D**: Check in to meetings (with camera or code `GP4-7K2M`), submit research documents, update task status, chat, and submit confidential peer evaluations.
+### 2. Immediate Interactive Testing (Group 43 Cohort)
+The application is pre-configured with **Group 43 | Systems Analysis & Design (GPPMS)**:
+
+| Student Name | Index Number | Project Role | Email Address |
+|---|---|---|---|
+| **Awuah Cacious Atta** | `5240100035` | Group Leader | `cacious.atta@univ.edu` |
+| **Kudabakim Rebecca** | `5240100031` | Student Member | `rebecca.kudabakim@univ.edu` |
+| **Isaac Ofori** | `5240100032` | Student Member | `isaac.ofori@univ.edu` |
+| **Osei Addo Fred** | `5240100033` | Student Member | `fred.osei@univ.edu` |
+| **Boateng Adoma Abigail** | `5240100034` | Student Member | `abigail.boateng@univ.edu` |
+| **Dr. Mensah** | Staff ID | Course Lecturer | `lecturer@univ.edu` |
+
+You can instantly switch between system personas using the dropdown menu in the top bar:
+- **Awuah Cacious Atta (Leader)**: Start meetings, generate QR codes, approve contributions, assign tasks, and post announcements.
+- **Kudabakim Rebecca, Isaac Ofori, Osei Addo Fred, Boateng Adoma Abigail**: Check in to meetings (with camera or code `GP43-7K2M`), submit research documents, update task status, chat, and submit confidential peer evaluations.
 - **Dr. Mensah (Lecturer)**: Monitor attendance progress bars, view live SMS notifications in the mobile mockup, inspect peer reviews, and export CSV/printable reports.
 
 ---
@@ -171,3 +182,4 @@ GPPMS/
 - **Institution**: Department of Computer Science & Software Engineering
 - **Project**: Group Project Participation and Monitoring System (GPPMS)
 - **Author**: Awuah Cacious Atta (November 2026)
+

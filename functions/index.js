@@ -159,3 +159,4 @@ exports.onAttendanceRecorded = functions.firestore
 
     return null;
   });
+
