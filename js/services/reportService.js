@@ -1,11 +1,9 @@
 // Participation Analytics & Report Generation Service
 // Implements FR-LEC-01, FR-LEC-02, FR-LEC-03, FR-LEC-04, FR-LEC-09, FR-LEC-10
+(function (GPPMS) {
+const { firebaseService, APP_CONFIG } = GPPMS;
 
-import { firebaseService } from './firebaseService.js';
-import { APP_CONFIG } from '../config.js';
-import { formatDate, formatTime, calculateDuration } from '../utils/helpers.js';
-
-export class ReportService {
+class ReportService {
   // Calculate comprehensive group participation statistics
   getGroupParticipationStats(groupId) {
     const group = firebaseService.getDoc('groups', groupId);
@@ -17,6 +15,9 @@ export class ReportService {
     const peerRatings = firebaseService.getCollection('peerAssessments', p => p.groupId === groupId);
 
     const totalMeetings = meetings.length || 1;
+    const maxApprovedInGroup = Math.max(1, ...members.map(m =>
+      contributions.filter(c => c.authorId === m.uid && c.status === 'Approved').length
+    ));
 
     const memberStats = members.map(member => {
       const memberAttendance = allAttendance.filter(a => a.userId === member.uid);
@@ -38,6 +39,16 @@ export class ReportService {
 
       const isLowParticipation = attendanceRate < APP_CONFIG.attendanceThresholdLow;
 
+      // Weighted Individual Participation Fairness Score (0-100)
+      // 40% Attendance + 35% Approved Contributions & Tasks + 25% Peer Rating
+      const attPoints = Math.round((attendanceRate / 100) * 40);
+      const contribPoints = Math.round((approvedContribs / maxApprovedInGroup) * 20);
+      const taskRate = memberTasks.length > 0 ? completedTasks / memberTasks.length : (approvedContribs > 0 ? 1 : 0);
+      const taskPoints = Math.round(taskRate * 15);
+      const peerPoints = avgPeerScore !== 'N/A' ? Math.round((Number(avgPeerScore) / 5) * 25) : 15;
+      const participationScore = Math.min(100, attPoints + contribPoints + taskPoints + peerPoints);
+      const scoreTier = participationScore >= 85 ? 'Exemplary' : participationScore >= 70 ? 'Active' : participationScore >= 50 ? 'Needs Attention' : 'At Risk';
+
       return {
         uid: member.uid,
         name: member.name,
@@ -54,7 +65,10 @@ export class ReportService {
         completedTasks,
         totalTasks: memberTasks.length,
         avgPeerScore,
-        isLowParticipation
+        isLowParticipation,
+        participationScore,
+        scoreTier,
+        scoreBreakdown: { attPoints, workPoints: contribPoints + taskPoints, peerPoints }
       };
     });
 
@@ -63,6 +77,14 @@ export class ReportService {
       : 0;
 
     const lowParticipationCount = memberStats.filter(m => m.isLowParticipation).length;
+    const attendanceTrend = meetings
+      .slice()
+      .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+      .map((mtg, i) => {
+        const count = allAttendance.filter(a => a.meetingId === mtg.meetingId).length;
+        const pct = members.length > 0 ? Math.round((count / members.length) * 100) : 0;
+        return { label: `M${i + 1}`, value: pct };
+      });
 
     return {
       group,
@@ -72,7 +94,8 @@ export class ReportService {
       lowParticipationCount,
       memberStats,
       contributionsCount: contributions.length,
-      tasksCount: tasks.length
+      tasksCount: tasks.length,
+      attendanceTrend
     };
   }
 
@@ -91,7 +114,8 @@ export class ReportService {
       'Pending Contributions',
       'Completed Tasks',
       'Avg Peer Rating',
-      'Participation Status'
+      'Fairness Score (0-100)',
+      'Participation Tier'
     ];
 
     const rows = stats.memberStats.map(m => [
@@ -106,7 +130,8 @@ export class ReportService {
       m.pendingContribs,
       `${m.completedTasks}/${m.totalTasks}`,
       m.avgPeerScore,
-      m.isLowParticipation ? '"Low Participation Warning"' : '"Active"'
+      m.participationScore,
+      `"${m.scoreTier}"`
     ]);
 
     const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
@@ -120,5 +145,7 @@ export class ReportService {
   }
 }
 
-export const reportService = new ReportService();
+GPPMS.ReportService = ReportService;
+GPPMS.reportService = new ReportService();
+})(window.GPPMS = window.GPPMS || {});
 

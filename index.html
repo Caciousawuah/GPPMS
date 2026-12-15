@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#162840">
-  <meta name="description" content="Group Project Participation and Monitoring System (GPPMS) - A web-based accountability and collaboration platform for student group projects.">
-  <title>GPPMS - Group Project Participation and Monitoring System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Group Project Participation and Monitoring System (GPPMS) - Web-based accountability and collaboration platform powered by Firebase.">
+  <title>GPPMS — Group Project Participation & Monitoring System</title>
+
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- Application Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
@@ -18,13 +23,39 @@
 <body>
   <!-- Root Mount Node -->
   <div id="app-root">
-    <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: sans-serif; color: #64748b;">
-      Loading GPPMS Architecture...
+    <div class="app-loader">
+      <div class="app-loader-spinner"></div>
+      <div class="app-loader-text">Initializing GPPMS Workspace...</div>
     </div>
   </div>
 
-  <!-- Main ES Module Entry Point -->
-  <script type="module" src="js/app.js"></script>
+  <!-- Core Config & Utilities (load immediately, zero network blocking) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/utils/qrcode.js"></script>
+  <script src="js/utils/qrscanner.js"></script>
+
+  <!-- Services -->
+  <script src="js/services/firebaseService.js"></script>
+  <script src="js/services/smsService.js"></script>
+  <script src="js/services/attendanceService.js"></script>
+  <script src="js/services/contributionService.js"></script>
+  <script src="js/services/chatService.js"></script>
+  <script src="js/services/reportService.js"></script>
+
+  <!-- Feature Modules -->
+  <script src="js/modules/auth/authModule.js"></script>
+  <script src="js/modules/dashboard/dashboardModule.js"></script>
+  <script src="js/modules/groups/groupsModule.js"></script>
+  <script src="js/modules/meetings/meetingsModule.js"></script>
+  <script src="js/modules/attendance/attendanceModule.js"></script>
+  <script src="js/modules/contributions/contributionsModule.js"></script>
+  <script src="js/modules/chat/chatModule.js"></script>
+  <script src="js/modules/lecturer/lecturerModule.js"></script>
+  <script src="js/modules/peer/peerModule.js"></script>
+  <script src="js/modules/timeline/timelineModule.js"></script>
+
+  <!-- Application Orchestrator -->
+  <script src="js/app.js"></script>
 </body>
 </html>
-

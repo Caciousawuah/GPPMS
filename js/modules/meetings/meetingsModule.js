@@ -1,11 +1,8 @@
 // Meeting Management & Live Attendance Monitor (FR-ATT-01, 02, 03, 09, 10)
+(function (GPPMS) {
+const { firebaseService, attendanceService, renderQRCodeSVG, showToast, escapeHtml, openModal, closeModal, formatTime, calculateDuration } = GPPMS;
 
-import { firebaseService } from '../../services/firebaseService.js';
-import { attendanceService } from '../../services/attendanceService.js';
-import { renderQRCodeSVG } from '../../utils/qrcode.js';
-import { showToast, escapeHtml, openModal, closeModal, formatTime, calculateDuration } from '../../utils/helpers.js';
-
-export class MeetingsModule {
+class MeetingsModule {
   constructor(currentUser) {
     this.currentUser = currentUser;
     this.countdownTimer = null;
@@ -198,6 +195,31 @@ export class MeetingsModule {
           </div>
         </div>
       </div>
+
+      <!-- End Meeting & Record Minutes Modal -->
+      <div id="modal-end-meeting" class="modal-overlay">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 class="modal-title">End Meeting & Record Minutes</h3>
+            <button class="modal-close" data-close="modal-end-meeting">&times;</button>
+          </div>
+          <form id="form-end-meeting">
+            <div class="modal-body">
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Ending this meeting will automatically check out all active members and compute their attendance durations.
+              </p>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Meeting Minutes / Decisions & Action Items (Optional)</label>
+                <textarea id="input-meeting-minutes" class="form-control" rows="4" placeholder="Summarize key decisions, blockers resolved, and next action items..."></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" data-close="modal-end-meeting">Cancel</button>
+              <button type="submit" class="btn btn-danger">End Meeting & Finalize</button>
+            </div>
+          </form>
+        </div>
+      </div>
     `;
 
     this.bindEvents(container, activeMeeting);
@@ -281,16 +303,21 @@ export class MeetingsModule {
         `).join('');
       });
 
-      // End Meeting Button (FR-ATT-09)
-      container.querySelector('#btn-end-meeting')?.addEventListener('click', async () => {
-        if (confirm('Are you sure you want to end this meeting? Remaining members will be automatically checked out and duration recorded.')) {
-          try {
-            await attendanceService.endMeeting(activeMeeting.meetingId, this.currentUser);
-            showToast('Meeting ended. Attendance finalized.', 'info');
-            this.render(container);
-          } catch (err) {
-            showToast(err.message, 'error');
-          }
+      // End Meeting Button -> opens Minutes modal
+      container.querySelector('#btn-end-meeting')?.addEventListener('click', () => {
+        openModal('modal-end-meeting');
+      });
+
+      container.querySelector('#form-end-meeting')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const minutes = container.querySelector('#input-meeting-minutes')?.value || '';
+        try {
+          await attendanceService.endMeeting(activeMeeting.meetingId, this.currentUser, minutes);
+          closeModal('modal-end-meeting');
+          showToast('Meeting ended. Attendance & minutes saved.', 'info');
+          this.render(container);
+        } catch (err) {
+          showToast(err.message, 'error');
         }
       });
 
@@ -310,10 +337,17 @@ export class MeetingsModule {
         container.querySelector('#view-meeting-modal-title').textContent = meeting.title;
         const body = container.querySelector('#view-meeting-modal-body');
 
+        const minutesHtml = meeting.minutes
+          ? `<div style="background: var(--secondary-teal-light); border-left: 3px solid var(--secondary-teal); padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.85rem;">
+               <strong style="display:block; color: var(--primary-navy); margin-bottom: 0.25rem;">📝 Meeting Minutes & Action Items</strong>
+               <span>${escapeHtml(meeting.minutes)}</span>
+             </div>`
+          : '';
+
         if (records.length === 0) {
-          body.innerHTML = `<p style="color: var(--text-muted);">No attendance records recorded for this meeting.</p>`;
+          body.innerHTML = `${minutesHtml}<p style="color: var(--text-muted);">No attendance records recorded for this meeting.</p>`;
         } else {
-          body.innerHTML = `
+          body.innerHTML = `${minutesHtml}
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
@@ -349,4 +383,7 @@ export class MeetingsModule {
     });
   }
 }
+
+GPPMS.MeetingsModule = MeetingsModule;
+})(window.GPPMS = window.GPPMS || {});
 

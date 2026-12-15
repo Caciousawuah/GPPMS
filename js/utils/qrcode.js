@@ -1,7 +1,8 @@
 // Standalone lightweight QR Code generator in JavaScript
 // Generates SVG and HTML Canvas QR codes without external dependencies
+(function (GPPMS) {
 
-export class QRCode {
+class QRCode {
   constructor(text, options = {}) {
     this.text = text || '';
     this.typeNumber = options.typeNumber || 4;
@@ -263,24 +264,72 @@ export class QRCode {
   }
 
   static createData(typeNumber, errorCorrectLevel, text) {
-    const buffer = [];
-    // Byte mode: 0100
-    buffer.push(0x40); 
-    const length = text.length;
-    buffer.push(length);
-    for (let i = 0; i < length; i++) {
-      buffer.push(text.charCodeAt(i));
+    const dataCap = 80; // Version 4-L (level 1): 80 data codewords, 20 EC codewords
+    const ecCount = 20;
+
+    // Pack 4-bit mode (0100) + 8-bit length + bytes + 4-bit terminator (0000)
+    const bytes = [];
+    const len = Math.min(text.length, dataCap - 2);
+    let bits = 0x4; // Byte mode 0100
+    bits = (bits << 8) | len;
+    bytes.push((bits >> 4) & 0xff);
+    let rem = bits & 0x0f;
+
+    for (let i = 0; i < len; i++) {
+      const b = text.charCodeAt(i) & 0xff;
+      bytes.push(((rem << 4) | (b >> 4)) & 0xff);
+      rem = b & 0x0f;
     }
-    // Pad to standard RS block
-    while (buffer.length < 40) {
-      buffer.push(0xec);
-      if (buffer.length < 40) buffer.push(0x11);
+    bytes.push((rem << 4) & 0xff); // 4-bit terminator 0000
+
+    // Pad alternating 0xEC, 0x11 to 80 bytes
+    while (bytes.length < dataCap) {
+      bytes.push(0xec);
+      if (bytes.length < dataCap) bytes.push(0x11);
     }
-    return buffer.slice(0, 40);
+
+    // GF(256) tables (primitive poly 0x11d)
+    const exp = new Array(256);
+    const log = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      exp[i] = x;
+      log[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+
+    const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : exp[log[a] + log[b]]);
+
+    // Generator polynomial of degree 20
+    let gen = [1];
+    for (let i = 0; i < ecCount; i++) {
+      const next = new Array(gen.length + 1).fill(0);
+      const factor = exp[i];
+      for (let j = 0; j < gen.length; j++) {
+        next[j] ^= gen[j];
+        next[j + 1] ^= gfMul(gen[j], factor);
+      }
+      gen = next;
+    }
+
+    // Polynomial division to compute EC codewords
+    const msg = bytes.concat(new Array(ecCount).fill(0));
+    for (let i = 0; i < dataCap; i++) {
+      const coef = msg[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          msg[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+
+    return bytes.concat(msg.slice(dataCap));
   }
 }
 
-export function renderQRCodeSVG(text, containerElement, size = 220) {
+function renderQRCodeSVG(text, containerElement, size = 220) {
   try {
     const qr = new QRCode(text, { typeNumber: 4 });
     const svg = qr.toSVG(size);
@@ -299,4 +348,8 @@ export function renderQRCodeSVG(text, containerElement, size = 220) {
     }
   }
 }
+
+GPPMS.QRCode = QRCode;
+GPPMS.renderQRCodeSVG = renderQRCodeSVG;
+})(window.GPPMS = window.GPPMS || {});
 

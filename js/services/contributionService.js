@@ -1,9 +1,9 @@
 // Individual Contribution Tracking & Task Management Service
 // Implements FR-CON-01 through FR-CON-08 and DR-04, DR-07
+(function (GPPMS) {
+const { firebaseService } = GPPMS;
 
-import { firebaseService } from './firebaseService.js';
-
-export class ContributionService {
+class ContributionService {
   // FR-CON-01, 02, 08: Submit contribution
   async submitContribution(author, groupId, meetingId, title, description, fileObj = null) {
     const contributionId = 'contrib-' + Date.now().toString(36);
@@ -45,7 +45,7 @@ export class ContributionService {
   }
 
   // FR-CON-03: Group leader assigns task
-  async createTask(groupId, assignedToUser, title, deadline) {
+  async createTask(groupId, assignedToUser, title, deadline, priority = 'Medium') {
     const taskId = 'task-' + Date.now().toString(36);
     const task = {
       taskId,
@@ -54,6 +54,7 @@ export class ContributionService {
       assignedToName: assignedToUser.name,
       title: title.trim(),
       deadline,
+      priority: ['High', 'Medium', 'Low'].includes(priority) ? priority : 'Medium',
       status: 'Not started', // Not started | Ongoing | Completed
       createdAt: new Date().toISOString()
     };
@@ -89,5 +90,7 @@ export class ContributionService {
   }
 }
 
-export const contributionService = new ContributionService();
+GPPMS.ContributionService = ContributionService;
+GPPMS.contributionService = new ContributionService();
+})(window.GPPMS = window.GPPMS || {});
 

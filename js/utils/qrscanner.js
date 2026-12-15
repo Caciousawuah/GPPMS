@@ -1,6 +1,7 @@
 // Smart Camera & QR Code Scanner with Manual Entry & Selfie Capture
+(function (GPPMS) {
 
-export class QRScanner {
+class QRScanner {
   constructor(videoElementId, onScanSuccess, onScanError) {
     this.videoElement = document.getElementById(videoElementId);
     this.onScanSuccess = onScanSuccess;
@@ -105,4 +106,7 @@ export class QRScanner {
     return canvas.toDataURL('image/jpeg', 0.8);
   }
 }
+
+GPPMS.QRScanner = QRScanner;
+})(window.GPPMS = window.GPPMS || {});
 

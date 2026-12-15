@@ -1,9 +1,9 @@
 // Integrated Group Chat Service
 // Implements FR-CHAT-01 through FR-CHAT-06
+(function (GPPMS) {
+const { firebaseService } = GPPMS;
 
-import { firebaseService } from './firebaseService.js';
-
-export class ChatService {
+class ChatService {
   // FR-CHAT-02, 04, 05: Send message or announcement
   async sendMessage(groupId, sender, text, fileAttachment = null, isAnnouncement = false) {
     if (!text.trim() && !fileAttachment) {
@@ -39,5 +39,7 @@ export class ChatService {
   }
 }
 
-export const chatService = new ChatService();
+GPPMS.ChatService = ChatService;
+GPPMS.chatService = new ChatService();
+})(window.GPPMS = window.GPPMS || {});
 

@@ -3,8 +3,8 @@
 .chat-room-container {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 180px);
-  min-height: 500px;
+  height: calc(100dvh - 185px);
+  min-height: 420px;
   background-color: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
@@ -152,5 +152,31 @@
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .chat-room-container {
+    height: calc(100dvh - 210px);
+    min-height: 360px;
+  }
+
+  .chat-room-header,
+  .chat-messages-stream,
+  .chat-input-bar {
+    padding: 0.85rem;
+  }
+
+  .chat-message-row {
+    max-width: 88%;
+  }
+
+  .chat-input-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chat-input-control {
+    min-width: 100%;
+  }
 }
 

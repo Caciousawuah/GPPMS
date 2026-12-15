@@ -1,9 +1,8 @@
 // Confidential Peer Assessment Module (FR-OPT-01, FR-OPT-02, NFR-05)
+(function (GPPMS) {
+const { firebaseService, showToast, escapeHtml } = GPPMS;
 
-import { firebaseService } from '../../services/firebaseService.js';
-import { showToast, escapeHtml } from '../../utils/helpers.js';
-
-export class PeerModule {
+class PeerModule {
   constructor(currentUser) {
     this.currentUser = currentUser;
   }
@@ -157,4 +156,7 @@ export class PeerModule {
     });
   }
 }
+
+GPPMS.PeerModule = PeerModule;
+})(window.GPPMS = window.GPPMS || {});
 

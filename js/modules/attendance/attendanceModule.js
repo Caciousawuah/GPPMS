@@ -1,11 +1,8 @@
 // Student Meeting Check-in & Verification Module (FR-ATT-04 to 08)
+(function (GPPMS) {
+const { firebaseService, attendanceService, QRScanner, showToast, playChime, escapeHtml, formatTime, calculateDuration } = GPPMS;
 
-import { firebaseService } from '../../services/firebaseService.js';
-import { attendanceService } from '../../services/attendanceService.js';
-import { QRScanner } from '../../utils/qrscanner.js';
-import { showToast, playChime, escapeHtml, formatTime, calculateDuration } from '../../utils/helpers.js';
-
-export class AttendanceModule {
+class AttendanceModule {
   constructor(currentUser) {
     this.currentUser = currentUser;
     this.scanner = null;
@@ -284,4 +281,7 @@ export class AttendanceModule {
     });
   }
 }
+
+GPPMS.AttendanceModule = AttendanceModule;
+})(window.GPPMS = window.GPPMS || {});
 

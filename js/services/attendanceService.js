@@ -1,19 +1,20 @@
 // Smart Meeting Attendance Service
 // Implements FR-ATT-01 through FR-ATT-10 and DR-01, DR-05
+(function (GPPMS) {
+const { firebaseService, smsService, APP_CONFIG, generateCode } = GPPMS;
 
-import { firebaseService } from './firebaseService.js';
-import { smsService } from './smsService.js';
-import { generateCode } from '../utils/helpers.js';
-
-export class AttendanceService {
+class AttendanceService {
   // FR-ATT-01 & FR-ATT-02: Create meeting with code & QR
   async createMeeting(groupId, title, meetingDate, startTime, leaderUser) {
     const meetingId = 'meet-' + Date.now().toString(36);
-    const code = generateCode('GP43', 4);
-    
-    // FR-ATT-03: Expiry period 15 minutes from now
+    const group = firebaseService.getDoc('groups', groupId);
+    const prefix = group?.groupCode ? group.groupCode.split('-')[0] : 'GP43';
+    const code = generateCode(prefix, 4);
+
+    // FR-ATT-03: Expiry period from config (default 15 minutes)
     const now = new Date();
-    const expiryTime = new Date(now.getTime() + 15 * 60 * 1000).toISOString();
+    const expiryMinutes = APP_CONFIG.codeExpiryMinutes || 15;
+    const expiryTime = new Date(now.getTime() + expiryMinutes * 60 * 1000).toISOString();
 
     const meeting = {
       meetingId,
@@ -120,17 +121,18 @@ export class AttendanceService {
   }
 
   // FR-ATT-09: Group leader ends meeting & checks out remaining active members
-  async endMeeting(meetingId, leaderUser) {
+  async endMeeting(meetingId, leaderUser, minutes = '') {
     const meeting = firebaseService.getDoc('meetings', meetingId);
     if (!meeting) throw new Error('Meeting not found.');
 
     const now = new Date();
     const endTime = now.toISOString();
 
-    // Close meeting
+    // Close meeting and save optional meeting minutes
     firebaseService.updateDoc('meetings', meetingId, {
       status: 'Ended',
-      endTime: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })
+      endTime: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false }),
+      minutes: (minutes || '').trim() || null
     });
 
     // Auto check out any members still checked in
@@ -154,10 +156,21 @@ export class AttendanceService {
     // Notify summary if in consolidated mode
     if (group) {
       const allMembers = firebaseService.getCollection('members', m => m.groupId === group.groupId);
+      const updatedAttendance = firebaseService.getCollection('attendance', a => a.meetingId === meetingId);
+      const totalMins = updatedAttendance.reduce((sum, rec) => {
+        const startMs = new Date(rec.checkIn).getTime();
+        const endMs = new Date(rec.checkOut || endTime).getTime();
+        return sum + Math.max(0, Math.round((endMs - startMs) / 60000));
+      }, 0);
+      const avgMins = updatedAttendance.length > 0 ? Math.round(totalMins / updatedAttendance.length) : 0;
+      const avgHours = Math.floor(avgMins / 60);
+      const avgRemMins = avgMins % 60;
+      const avgDuration = avgHours > 0 ? `${avgHours}h ${avgRemMins}m` : `${avgRemMins}m`;
+
       smsService.notifyMeetingSummary(group, meeting, {
-        present: attendanceList.length,
-        total: allMembers.length || attendanceList.length,
-        avgDuration: '1h 15m'
+        present: updatedAttendance.length,
+        total: allMembers.length || updatedAttendance.length,
+        avgDuration
       });
     }
 
@@ -173,5 +186,7 @@ export class AttendanceService {
   }
 }
 
-export const attendanceService = new AttendanceService();
+GPPMS.AttendanceService = AttendanceService;
+GPPMS.attendanceService = new AttendanceService();
+})(window.GPPMS = window.GPPMS || {});
 
