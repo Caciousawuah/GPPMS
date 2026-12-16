@@ -66,89 +66,96 @@ class DashboardModule {
       .slice(0, 6);
 
     container.innerHTML = `
-      <!-- Welcome Banner -->
-      <div class="welcome-banner">
+      <!-- NexusCRM-Style Dashboard Header -->
+      <div class="page-header" style="margin-bottom: 1.5rem;">
         <div>
-          <h1 class="welcome-title">Welcome back, ${escapeHtml(this.currentUser.name)}</h1>
-          <div class="welcome-group">
-            <span>📚 ${escapeHtml(group?.groupName || 'No Group Assigned')}</span>
-            ${this.currentUser.indexNumber ? `<span class="hide-xs">&bull;</span> <span>Index: <strong>${escapeHtml(this.currentUser.indexNumber)}</strong></span>` : ''}
-            <span class="badge ${this.currentUser.role === 'leader' ? 'badge-warning' : 'badge-primary'}">
-              ${this.currentUser.role === 'leader' ? 'Group Leader' : 'Student Member'}
-            </span>
-          </div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Overview of your project participation &bull; ${escapeHtml(group?.groupName || 'No Group Assigned')}</p>
         </div>
-        <div class="welcome-actions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <button id="btn-open-portfolio" class="btn btn-outline" style="border-color: rgba(255,255,255,0.45); color: #ffffff;">
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button id="btn-open-portfolio" class="btn btn-outline">
             📄 My Portfolio
           </button>
-          <button id="btn-quick-checkin" class="btn btn-primary welcome-cta">
-            🎯 Quick Check-in
+          <button id="btn-quick-checkin" class="btn btn-primary">
+            Quick Check-in
           </button>
         </div>
       </div>
 
-      <!-- Individual Participation Fairness Score Card -->
-      <div class="card" style="margin-bottom: 1.5rem;">
-        <div class="card-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem;">
-          <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
-            <div style="color: var(--primary-navy);">${renderScoreRingSVG(myStats.participationScore, 88)}</div>
-            <div>
-              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">Individual Participation Score</h2>
-                <span class="badge ${myStats.participationScore >= 70 ? 'badge-success' : myStats.participationScore >= 50 ? 'badge-warning' : 'badge-danger'}">${escapeHtml(myStats.scoreTier)}</span>
-              </div>
-              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
-                Weighted accountability index: 40% Attendance + 35% Approved Work & Tasks + 25% Peer Feedback
-              </p>
-            </div>
-          </div>
-          <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.82rem;">
-            <div><span style="color: var(--text-muted); display: block;">Attendance</span><strong>${myStats.scoreBreakdown.attPoints} / 40 pts</strong></div>
-            <div><span style="color: var(--text-muted); display: block;">Work & Tasks</span><strong>${myStats.scoreBreakdown.workPoints} / 35 pts</strong></div>
-            <div><span style="color: var(--text-muted); display: block;">Peer Rating</span><strong>${myStats.scoreBreakdown.peerPoints} / 25 pts</strong></div>
-          </div>
+      <!-- 3 Top KPI Cards (Matches NexusCRM Total Revenue / Active Users / New Leads) -->
+      <div class="nexus-kpi-grid" style="margin-bottom: 1.5rem;">
+        <div class="nexus-kpi-card">
+          <div class="nexus-kpi-label">Fairness Score</div>
+          <div class="nexus-kpi-value">${myStats.participationScore}/100</div>
+          <div class="nexus-kpi-delta">↑ ${escapeHtml(myStats.scoreTier)} &bull; ${myStats.scoreBreakdown.attPoints}/40 att</div>
+        </div>
+
+        <div class="nexus-kpi-card">
+          <div class="nexus-kpi-label">Attendance Rate</div>
+          <div class="nexus-kpi-value">${myStats.attendanceRate}%</div>
+          <div class="nexus-kpi-delta">↑ Cohort avg: ${stats.avgAttendance}%</div>
+        </div>
+
+        <div class="nexus-kpi-card">
+          <div class="nexus-kpi-label">Tasks & Contributions</div>
+          <div class="nexus-kpi-value">${myStats.completedTasks} / ${myStats.totalTasks}</div>
+          <div class="nexus-kpi-delta">↑ ${myStats.approvedContribs || 0} approved artifacts</div>
         </div>
       </div>
 
-      <!-- 4 Key Performance Metric Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-label">Attendance Rate</span>
-            <span class="stat-icon">⏱️</span>
+      <!-- 2-Column Bento Split: Violet Trajectory Chart + Tasks Progress -->
+      <div class="nexus-bento-split" style="margin-bottom: 1.5rem;">
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Participation Trajectory</h2>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Cohort turnout & engagement curve across sessions</span>
+            </div>
+            <span class="badge badge-primary">${stats.totalMeetings} Sessions</span>
           </div>
-          <div class="stat-value teal">${myStats.attendanceRate}%</div>
-          <div class="stat-desc">Cohort avg: ${stats.avgAttendance}%</div>
+          <div class="card-body">
+            <svg viewBox="0 0 420 150" style="width:100%;height:150px;overflow:visible;">
+              <defs>
+                <linearGradient id="nexusDashGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.48"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="130" x2="420" y2="130" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="0" y1="70" x2="420" y2="70" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" stroke-width="1"/>
+              <path d="M0,115 C70,110 130,86 200,66 C270,46 340,42 420,16 L420,130 L0,130 Z" fill="url(#nexusDashGrad)"/>
+              <path d="M0,115 C70,110 130,86 200,66 C270,46 340,42 420,16" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="420" cy="16" r="4.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5"/>
+            </svg>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);">
+              <span>Active Meeting: <strong style="color:#ffffff;">${nextMeeting ? escapeHtml(nextMeeting.title) : 'None Open'}</strong></span>
+              <button type="button" class="btn btn-sm btn-outline btn-bento-nav" data-bento-route="meetings">Open Meetings →</button>
+            </div>
+          </div>
         </div>
 
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-label">My Tasks Completed</span>
-            <span class="stat-icon">✅</span>
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <h2 class="card-title">Tasks</h2>
+            <button type="button" class="btn btn-sm btn-outline btn-bento-nav" data-bento-route="contributions">Kanban →</button>
           </div>
-          <div class="stat-value">${myStats.completedTasks} / ${myStats.totalTasks}</div>
-          <div class="stat-desc">Project milestone progress</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-label">My Contributions</span>
-            <span class="stat-icon">📁</span>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;">
+            ${displayTasks.slice(0, 4).map(t => {
+              const dotColor = t.status === 'Completed' ? '#22c55e' : t.status === 'Ongoing' ? '#8b5cf6' : '#64748b';
+              const pct = t.status === 'Completed' ? 100 : t.status === 'Ongoing' ? 60 : 20;
+              return `
+                <div class="nexus-task-row">
+                  <span class="nexus-task-dot" style="background:${dotColor};"></span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:0.8rem;font-weight:600;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
+                    <div style="height:5px;border-radius:4px;background:rgba(255,255,255,0.1);margin-top:5px;">
+                      <div style="width:${pct}%;height:100%;border-radius:4px;background:${dotColor};"></div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
-          <div class="stat-value amber">${myStats.totalContributions}</div>
-          <div class="stat-desc">Documents, code & artifacts</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-label">Active Meeting</span>
-            <span class="stat-icon">🗓️</span>
-          </div>
-          <div class="stat-value" style="font-size: 1.3rem; padding-top: 0.35rem;">
-            ${nextMeeting ? escapeHtml(nextMeeting.startTime) : 'None Open'}
-          </div>
-          <div class="stat-desc">${nextMeeting ? escapeHtml(nextMeeting.title) : 'No active session right now'}</div>
         </div>
       </div>
 
@@ -270,6 +277,14 @@ class DashboardModule {
 
     container.querySelector('#btn-view-all-tasks')?.addEventListener('click', () => {
       if (this.onNavigate) this.onNavigate('contributions');
+    });
+
+    container.querySelectorAll('.btn-bento-nav').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (this.onNavigate && btn.dataset.bentoRoute) {
+          this.onNavigate(btn.dataset.bentoRoute);
+        }
+      });
     });
 
     container.querySelector('#btn-open-portfolio')?.addEventListener('click', () => {

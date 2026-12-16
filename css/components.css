@@ -6,13 +6,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
+  padding: 0.55rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  transition: all 0.18s ease-in-out;
   text-decoration: none;
   line-height: 1.4;
 }
@@ -23,21 +23,27 @@
 }
 
 .btn-primary {
-  background-color: var(--secondary-teal);
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
   color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--secondary-teal-hover);
+  background: linear-gradient(135deg, #9333ea 0%, #4f46e5 100%);
+  box-shadow: 0 6px 22px rgba(124, 58, 237, 0.5);
+  transform: translateY(-1px);
 }
 
 .btn-navy {
-  background-color: var(--primary-navy);
+  background-color: var(--bg-elevated);
+  border-color: var(--border-color);
   color: #ffffff;
 }
 
 .btn-navy:hover:not(:disabled) {
-  background-color: var(--primary-navy-dark);
+  border-color: rgba(245, 197, 66, 0.45);
+  background-color: #20202a;
 }
 
 .btn-success {
@@ -65,8 +71,8 @@
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(245, 197, 66, 0.35);
 }
 
 .btn-outline-teal {
@@ -93,11 +99,16 @@
 /* Cards */
 .card {
   background-color: var(--bg-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   margin-bottom: 1.25rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(139, 92, 246, 0.32);
 }
 
 .card-header {
@@ -106,13 +117,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
 }
 
 .card-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--text-main);
 }
 
 .card-body {
@@ -121,7 +132,7 @@
 
 .card-footer {
   padding: 0.85rem 1.25rem;
-  background-color: #f8fafc;
+  background-color: var(--bg-elevated);
   border-top: 1px solid var(--border-color);
 }
 
@@ -288,15 +299,15 @@
   font-size: 0.9rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  background-color: #ffffff;
+  background-color: var(--bg-elevated);
   color: var(--text-main);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: var(--secondary-teal);
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
 }
 
 textarea.form-control {
@@ -351,7 +362,8 @@ textarea.form-control {
 }
 
 .modal-dialog {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
   width: 100%;
   max-width: 540px;
   border-radius: var(--radius-lg);
@@ -396,7 +408,7 @@ textarea.form-control {
 
 .modal-footer {
   padding: 1rem 1.5rem;
-  background-color: #f8fafc;
+  background-color: var(--bg-elevated);
   border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: flex-end;

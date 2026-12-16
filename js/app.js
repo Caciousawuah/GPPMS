@@ -22,7 +22,7 @@ class App {
     this.currentUser = null;
     this.currentRoute = 'dashboard';
     this.activeModuleInstance = null;
-    this.theme = localStorage.getItem('GPPMS_THEME') || 'light';
+    this.theme = localStorage.getItem('GPPMS_THEME') || 'dark';
     this.applyTheme(this.theme);
     this.init();
   }
@@ -30,11 +30,7 @@ class App {
   applyTheme(theme) {
     this.theme = theme;
     localStorage.setItem('GPPMS_THEME', theme);
-    if (theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-    }
+    document.documentElement.setAttribute('data-theme', theme);
   }
 
   getUnreadChatCount() {

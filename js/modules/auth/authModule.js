@@ -13,28 +13,156 @@ class AuthModule {
     const activeCfg = getActiveFirebaseConfig();
 
     container.innerHTML = `
-      <div class="auth-page-wrapper">
-        <div class="card auth-card">
-          <div class="auth-card-hero">
-            <div class="auth-logo">G</div>
-            <h2 class="auth-title">GPPMS Portal</h2>
-            <p class="auth-subtitle">Group Project Participation and Monitoring System</p>
-            <div style="margin-top: 0.75rem;">
-              <button type="button" id="btn-open-fb-setup" class="db-status-pill ${isLive ? 'live' : 'local'}" title="Configure Firebase Firestore connection">
-                <span class="db-dot"></span>
-                ${isLive ? `Firebase Live (${escapeHtml(activeCfg.projectId)})` : 'Local Demo Mode • Connect Firebase'}
-              </button>
+      <div class="auth-showcase-page" style="max-width: 1180px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem;">
+        <!-- Top Navbar (Matches NexusCRM Header) -->
+        <nav class="nexus-nav">
+          <div class="nexus-brand">
+            <span class="nexus-brand-icon">✓</span>
+            <span>GPPMS</span>
+          </div>
+          <div class="nexus-nav-links">
+            <span>Attendance</span>
+            <span>Contributions</span>
+            <span>Analytics</span>
+            <span>Audit Log</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+            <button type="button" id="btn-open-fb-setup" class="db-status-pill ${isLive ? 'live' : 'local'}" title="Configure Firebase Firestore connection">
+              <span class="db-dot"></span>
+              ${isLive ? `Firebase Live` : 'Local Mode'}
+            </button>
+            <button type="button" id="btn-nav-login" style="background:none;border:none;color:#e2e8f0;font-size:0.85rem;font-weight:600;cursor:pointer;">Log In</button>
+            <button type="button" id="btn-nav-get-started" class="btn-white-pill" style="font-size:0.82rem;">Get Started</button>
+          </div>
+        </nav>
+
+        <!-- 2-Column Hero (Matches NexusCRM Split Hero + macOS Dashboard Preview) -->
+        <div class="nexus-hero-grid">
+          <div>
+            <h1 class="nexus-hero-title">
+              Monitor your group with intelligent data.
+            </h1>
+            <p class="nexus-hero-sub">
+              The all-in-one student participation and project accountability platform designed for modern university teams and lecturers.
+            </p>
+            <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;">
+              <button type="button" id="btn-hero-signin" class="btn btn-primary" style="padding: 0.75rem 1.65rem;">Sign In to Workspace</button>
+              <button type="button" id="btn-hero-demo" class="btn btn-outline" style="padding: 0.75rem 1.5rem;">View Demo</button>
             </div>
           </div>
 
-          <div class="card-body" style="padding: 1.75rem;">
-            <!-- Tabs -->
+          <!-- macOS Dashboard Preview Window -->
+          <div class="nexus-window" aria-label="GPPMS Dashboard Preview">
+            <div class="nexus-window-bar">
+              <span class="nexus-dot red"></span>
+              <span class="nexus-dot yellow"></span>
+              <span class="nexus-dot green"></span>
+            </div>
+            <div class="nexus-window-body">
+              <div class="nexus-mini-rail">
+                <div class="nexus-rail-icons">
+                  <div class="nexus-rail-tile active"></div>
+                  <div class="nexus-rail-tile"></div>
+                  <div class="nexus-rail-tile"></div>
+                  <div class="nexus-rail-tile"></div>
+                </div>
+                <div style="width:24px;height:24px;border-radius:50%;background:#e2e8f0;"></div>
+              </div>
+              <div class="nexus-window-main">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div style="font-size:1.05rem;font-weight:700;color:#ffffff;">Dashboard</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">Overview of your project performance</div>
+                  </div>
+                  <span style="font-size:0.7rem;color:var(--text-muted);background:rgba(255,255,255,0.06);padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">Last 30 Days</span>
+                </div>
+
+                <div class="nexus-kpi-grid">
+                  <div class="nexus-kpi-card">
+                    <div class="nexus-kpi-label">Fairness Score</div>
+                    <div class="nexus-kpi-value">92/100</div>
+                    <div class="nexus-kpi-delta">↑ 12%</div>
+                  </div>
+                  <div class="nexus-kpi-card">
+                    <div class="nexus-kpi-label">Attendance Rate</div>
+                    <div class="nexus-kpi-value">96%</div>
+                    <div class="nexus-kpi-delta">↑ 5.4%</div>
+                  </div>
+                  <div class="nexus-kpi-card">
+                    <div class="nexus-kpi-label">Approved Work</div>
+                    <div class="nexus-kpi-value">14</div>
+                    <div class="nexus-kpi-delta">↑ 3.2%</div>
+                  </div>
+                </div>
+
+                <div class="nexus-bento-split">
+                  <div class="nexus-kpi-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                    <div style="font-size:0.78rem;font-weight:600;color:#e2e8f0;margin-bottom:0.5rem;">Participation Trajectory</div>
+                    <svg viewBox="0 0 260 95" style="width:100%;height:95px;overflow:visible;">
+                      <defs>
+                        <linearGradient id="nexusPreviewGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+                          <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,78 C45,74 75,62 115,44 C155,28 205,30 260,8 L260,92 L0,92 Z" fill="url(#nexusPreviewGrad)"/>
+                      <path d="M0,78 C45,74 75,62 115,44 C155,28 205,30 260,8" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="nexus-kpi-card" style="display:flex;flex-direction:column;gap:0.55rem;">
+                    <div style="font-size:0.78rem;font-weight:600;color:#e2e8f0;">Tasks</div>
+                    <div class="nexus-task-row">
+                      <span class="nexus-task-dot" style="background:#6366f1;"></span>
+                      <div style="flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,0.12);"><div style="width:82%;height:100%;border-radius:4px;background:#8b5cf6;"></div></div>
+                    </div>
+                    <div class="nexus-task-row">
+                      <span class="nexus-task-dot" style="background:#22c55e;"></span>
+                      <div style="flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,0.12);"><div style="width:100%;height:100%;border-radius:4px;background:#22c55e;"></div></div>
+                    </div>
+                    <div class="nexus-task-row">
+                      <span class="nexus-task-dot" style="background:#64748b;"></span>
+                      <div style="flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,0.12);"><div style="width:45%;height:100%;border-radius:4px;background:#64748b;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Demo Personas Bar -->
+        <div id="auth-demo-section" style="margin-top: 2.5rem; padding: 1.25rem; background: rgba(19, 23, 43, 0.72); border: 1px solid var(--border-color); border-radius: 16px; text-align: center;">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em;">
+            Instant Group 43 Demo Access (1-Click Sign In)
+          </span>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.75rem;">
+            <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-awuah-cacious">Awuah Cacious Atta (Leader)</button>
+            <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-rebecca">Kudabakim Rebecca</button>
+            <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-isaac">Isaac Ofori</button>
+            <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-fred">Osei Addo Fred</button>
+            <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-abigail">Boateng Adoma Abigail</button>
+            <button type="button" class="btn btn-primary btn-sm demo-switch-btn" data-uid="user-lecturer">Dr. Mensah (Lecturer)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sign In / Register Modal -->
+      <div id="modal-auth-portal" class="modal-overlay">
+        <div class="modal-dialog" style="max-width: 460px;">
+          <div class="modal-header">
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <span class="nexus-brand-icon">✓</span>
+              <h3 class="modal-title">GPPMS Portal Access</h3>
+            </div>
+            <button class="modal-close" data-close="modal-auth-portal">&times;</button>
+          </div>
+          <div class="modal-body">
             <div class="auth-tabs">
               <button id="auth-tab-login" class="auth-tab-btn active">Sign In</button>
               <button id="auth-tab-register" class="auth-tab-btn">Register</button>
             </div>
 
-            <!-- Login Form -->
             <form id="form-login">
               <div class="form-group">
                 <label class="form-label">Email Address</label>
@@ -48,12 +176,11 @@ class AuthModule {
                 <label style="display: flex; align-items: center; gap: 0.35rem; color: var(--text-muted); cursor: pointer;">
                   <input type="checkbox" checked> Remember me
                 </label>
-                <a href="#" id="btn-forgot-password" style="color: var(--secondary-teal); text-decoration: none;">Forgot password?</a>
+                <a href="#" id="btn-forgot-password" style="color: #a78bfa; text-decoration: none;">Forgot password?</a>
               </div>
               <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Sign In to GPPMS</button>
             </form>
 
-            <!-- Register Form -->
             <form id="form-register" style="display: none;">
               <div class="form-group">
                 <label class="form-label">Full Name</label>
@@ -86,21 +213,6 @@ class AuthModule {
               </div>
               <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Create Account</button>
             </form>
-
-            <!-- Quick Demo Personas -->
-            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color); text-align: center;">
-              <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">
-                Quick Demo Switcher
-              </span>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 0.65rem;">
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-awuah-cacious">Awuah Cacious Atta (Leader)</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-rebecca">Kudabakim Rebecca</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-isaac">Isaac Ofori</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-fred">Osei Addo Fred</button>
-                <button type="button" class="btn btn-outline btn-sm demo-switch-btn" data-uid="user-abigail">Boateng Adoma Abigail</button>
-                <button type="button" class="btn btn-navy btn-sm demo-switch-btn" data-uid="user-lecturer">Dr. Mensah (Lecturer)</button>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -167,6 +279,19 @@ class AuthModule {
       tabLogin.classList.remove('active');
       formRegister.style.display = 'block';
       formLogin.style.display = 'none';
+    });
+
+    const openAuthModal = (mode = 'login') => {
+      if (mode === 'register') tabRegister.click();
+      else tabLogin.click();
+      openModal('modal-auth-portal');
+    };
+
+    container.querySelector('#btn-nav-login')?.addEventListener('click', () => openAuthModal('login'));
+    container.querySelector('#btn-hero-signin')?.addEventListener('click', () => openAuthModal('login'));
+    container.querySelector('#btn-nav-get-started')?.addEventListener('click', () => openAuthModal('register'));
+    container.querySelector('#btn-hero-demo')?.addEventListener('click', () => {
+      container.querySelector('#auth-demo-section')?.scrollIntoView({ behavior: 'smooth' });
     });
 
     formLogin.addEventListener('submit', async (e) => {
