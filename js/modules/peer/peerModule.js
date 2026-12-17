@@ -34,7 +34,7 @@ class PeerModule {
           <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 0.25rem;">
             Academic Assessment Guidelines
           </h4>
-          <p style="font-size: 0.85rem; color: #334155;">
+          <p style="font-size: 0.85rem; color: var(--text-main);">
             Peer assessments are strictly confidential and visible only to course lecturers. Ratings corroborate meeting check-ins and contribution artifacts to support fair marking, preventing free-riding without automated grading bias.
           </p>
         </div>
@@ -71,7 +71,7 @@ class PeerModule {
                         <td>
                           <span style="color: #f59e0b; font-weight: 700;">★ ${p.score} / 5</span>
                         </td>
-                        <td style="font-style: italic; color: #475569;">"${escapeHtml(p.feedback)}"</td>
+                        <td style="font-style: italic; color: var(--text-muted);">"${escapeHtml(p.feedback)}"</td>
                         <td>${new Date(p.createdAt).toLocaleDateString()}</td>
                       </tr>
                     `;

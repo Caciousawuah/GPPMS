@@ -120,7 +120,7 @@ class GroupsModule {
           <div class="modal-header" style="background: linear-gradient(135deg, var(--primary-navy) 0%, #1e3a5f 100%); color: #ffffff;">
             <div>
               <h3 class="modal-title" style="color: #ffffff;">📱 Send SMS to Group 43 Members</h3>
-              <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Dispatches alerts to all 5 verified Ghana mobile contacts</p>
+              <p style="font-size: 0.75rem; color: #94a3b8; margin: 0;">Dispatches alerts to all ${members.length} verified Ghana mobile contacts</p>
             </div>
             <button class="modal-close" data-close="modal-broadcast-sms" style="color: #ffffff;">&times;</button>
           </div>
@@ -146,9 +146,9 @@ class GroupsModule {
               <div class="form-group">
                 <label class="form-label" style="display: flex; justify-content: space-between;">
                   <span>Select Recipients</span>
-                  <a href="#" id="btn-select-all-sms" style="font-size: 0.75rem; font-weight: normal; color: var(--secondary-teal);">Select All (5)</a>
+                  <a href="#" id="btn-select-all-sms" style="font-size: 0.75rem; font-weight: normal; color: var(--secondary-teal);">Select All (${members.length})</a>
                 </label>
-                <div style="background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                <div style="background-color: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
                   ${members.map((m, idx) => `
                     <label style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; cursor: pointer; padding: 3px 0;">
                       <span style="display: flex; align-items: center; gap: 0.5rem;">
@@ -360,7 +360,8 @@ class GroupsModule {
       } else if (val === 'contribution') {
         inputBody.value = 'GPPMS ALERT [Group 43]: Milestone deliverables are due. Please submit your literature review & artifacts on the portal.';
       } else if (val === 'urgent') {
-        inputBody.value = 'GPPMS ALERT [Group 43]: URGENT - Project sync meeting is starting now. Check in immediately at http://localhost:3000.';
+        const appUrl = window.location.origin && window.location.origin !== 'null' ? window.location.origin : 'the GPPMS portal';
+        inputBody.value = `GPPMS ALERT [Group 43]: URGENT - Project sync meeting is starting now. Check in immediately at ${appUrl}.`;
       }
       updateCharCount();
     });
@@ -433,7 +434,7 @@ class GroupsModule {
             badge = `<span class="badge badge-danger" style="font-size: 0.7rem;">❌ ${escapeHtml(r.status)}</span>`;
           }
           return `
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; background: #ffffff; border: 1px solid var(--border-color); border-radius: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 4px;">
               <span>
                 <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.phone)}) 
                 <span class="badge badge-neutral" style="font-size: 0.65rem;">${escapeHtml(r.network || 'MTN/Telecel')}</span>

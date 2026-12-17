@@ -121,14 +121,14 @@ class DashboardModule {
                   <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
                 </linearGradient>
               </defs>
-              <line x1="0" y1="130" x2="420" y2="130" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-              <line x1="0" y1="70" x2="420" y2="70" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" stroke-width="1"/>
+              <line x1="0" y1="130" x2="420" y2="130" stroke="var(--border-color)" stroke-width="1"/>
+              <line x1="0" y1="70" x2="420" y2="70" stroke="var(--border-color)" stroke-dasharray="4 4" stroke-width="1"/>
               <path d="M0,115 C70,110 130,86 200,66 C270,46 340,42 420,16 L420,130 L0,130 Z" fill="url(#nexusDashGrad)"/>
               <path d="M0,115 C70,110 130,86 200,66 C270,46 340,42 420,16" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
               <circle cx="420" cy="16" r="4.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5"/>
             </svg>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted);">
-              <span>Active Meeting: <strong style="color:#ffffff;">${nextMeeting ? escapeHtml(nextMeeting.title) : 'None Open'}</strong></span>
+              <span>Active Meeting: <strong style="color:var(--text-main);">${nextMeeting ? escapeHtml(nextMeeting.title) : 'None Open'}</strong></span>
               <button type="button" class="btn btn-sm btn-outline btn-bento-nav" data-bento-route="meetings">Open Meetings →</button>
             </div>
           </div>
@@ -140,15 +140,17 @@ class DashboardModule {
             <button type="button" class="btn btn-sm btn-outline btn-bento-nav" data-bento-route="contributions">Kanban →</button>
           </div>
           <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;">
-            ${displayTasks.slice(0, 4).map(t => {
+            ${displayTasks.length === 0 ? `
+              <p style="color: var(--text-muted); font-size: 0.85rem;">No tasks assigned yet.</p>
+            ` : displayTasks.slice(0, 4).map(t => {
               const dotColor = t.status === 'Completed' ? '#22c55e' : t.status === 'Ongoing' ? '#8b5cf6' : '#64748b';
               const pct = t.status === 'Completed' ? 100 : t.status === 'Ongoing' ? 60 : 20;
               return `
                 <div class="nexus-task-row">
                   <span class="nexus-task-dot" style="background:${dotColor};"></span>
                   <div style="flex:1;min-width:0;">
-                    <div style="font-size:0.8rem;font-weight:600;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
-                    <div style="height:5px;border-radius:4px;background:rgba(255,255,255,0.1);margin-top:5px;">
+                    <div style="font-size:0.8rem;font-weight:600;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
+                    <div style="height:5px;border-radius:4px;background:var(--border-color);margin-top:5px;">
                       <div style="width:${pct}%;height:100%;border-radius:4px;background:${dotColor};"></div>
                     </div>
                   </div>

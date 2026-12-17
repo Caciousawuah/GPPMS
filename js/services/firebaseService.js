@@ -822,6 +822,18 @@ class FirebaseService {
     };
 
     this.setDoc('users', uid, newUser);
+    if (role !== 'lecturer') {
+      this.setDoc('members', `grp-43_${uid}`, {
+        uid,
+        groupId: 'grp-43',
+        name: newUser.name,
+        indexNumber: newUser.indexNumber || '-',
+        email: newUser.email,
+        phone: newUser.phone || '-',
+        isLeader: role === 'leader',
+        joinedAt: newUser.createdAt
+      });
+    }
     this.setSessionUser(newUser);
     return newUser;
   }

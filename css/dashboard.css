@@ -122,8 +122,8 @@
 }
 
 .meeting-code-display {
-  background-color: #f1f5f9;
-  border: 2px solid #cbd5e1;
+  background-color: var(--bg-elevated);
+  border: 2px solid var(--border-color);
   padding: 0.55rem 1.25rem;
   font-size: 1.35rem;
   font-family: 'JetBrains Mono', monospace;
@@ -644,7 +644,7 @@
   gap: 0.65rem;
   font-weight: 700;
   font-size: 1.05rem;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .nexus-brand-icon {
@@ -692,7 +692,7 @@
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  color: #ffffff;
+  color: var(--text-main);
   margin-bottom: 1rem;
 }
 
@@ -801,9 +801,18 @@
 .nexus-kpi-value {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-main);
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+
+.nexus-window .nexus-kpi-card {
+  background: #181d36;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.nexus-window .nexus-kpi-value {
+  color: #ffffff;
 }
 
 .nexus-kpi-delta {
@@ -830,9 +839,14 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.65rem 0.8rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
+}
+
+.nexus-window .nexus-task-row {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .nexus-task-dot {

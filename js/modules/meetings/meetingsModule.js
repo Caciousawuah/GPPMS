@@ -82,7 +82,7 @@ class MeetingsModule {
               </div>
 
               <!-- Right: Live Check-ins Roster (Figure 3 Right) -->
-              <div style="background-color: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 1.5rem;">
+              <div style="background-color: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 1.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
                   <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--primary-navy);">Live Check-ins</h3>
                   <span id="live-checkin-count" class="badge badge-primary">0 present</span>

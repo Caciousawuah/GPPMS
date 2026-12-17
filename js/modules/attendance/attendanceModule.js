@@ -51,7 +51,7 @@ class AttendanceModule {
               ${escapeHtml(activeMeeting?.title || 'Current Group Meeting')}
             </p>
 
-            <div style="background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; margin: 1.5rem 0; text-align: left;">
+            <div style="background-color: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; margin: 1.5rem 0; text-align: left;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem;">
                 <span style="color: var(--text-muted);">Check-in Time:</span>
                 <strong style="color: var(--primary-navy);">${formatTime(currentAttendance.checkIn)}</strong>

@@ -31,7 +31,7 @@ class AuthModule {
               <span class="db-dot"></span>
               ${isLive ? `Firebase Live` : 'Local Mode'}
             </button>
-            <button type="button" id="btn-nav-login" style="background:none;border:none;color:#e2e8f0;font-size:0.85rem;font-weight:600;cursor:pointer;">Log In</button>
+            <button type="button" id="btn-nav-login" style="background:none;border:none;color:var(--text-main);font-size:0.85rem;font-weight:600;cursor:pointer;">Log In</button>
             <button type="button" id="btn-nav-get-started" class="btn-white-pill" style="font-size:0.82rem;">Get Started</button>
           </div>
         </nav>
@@ -300,8 +300,8 @@ class AuthModule {
       const password = container.querySelector('#login-password').value;
       try {
         const user = await firebaseService.login(email, password);
+        closeModal('modal-auth-portal');
         showToast(`Welcome back, ${user.name}!`, 'success');
-        if (this.onAuthSuccess) this.onAuthSuccess(user);
       } catch (err) {
         showToast(err.message, 'error');
       }
@@ -318,8 +318,8 @@ class AuthModule {
 
       try {
         const user = await firebaseService.register(name, email, password, role, phone, indexNumber);
+        closeModal('modal-auth-portal');
         showToast(`Account successfully created for ${user.name}!`, 'success');
-        if (this.onAuthSuccess) this.onAuthSuccess(user);
       } catch (err) {
         showToast(err.message, 'error');
       }
@@ -331,7 +331,6 @@ class AuthModule {
         try {
           const user = await firebaseService.switchPersona(uid);
           showToast(`Switched persona to ${user.name} (${user.role})`, 'info');
-          if (this.onAuthSuccess) this.onAuthSuccess(user);
         } catch (err) {
           showToast(err.message, 'error');
         }

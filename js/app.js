@@ -116,8 +116,11 @@ class App {
       syncTimer = setTimeout(() => this.renderCurrentRoute(), 150);
     });
 
-    // Global modal backdrop & Escape key close support
+    // Global modal backdrop & notification dropdown close support
     document.addEventListener('click', (e) => {
+      if (!e.target.closest('.notif-bell-wrapper')) {
+        document.getElementById('notif-dropdown')?.classList.remove('open');
+      }
       if (e.target.classList && e.target.classList.contains('modal-overlay')) {
         e.target.classList.remove('active');
         document.body.classList.remove('modal-open');
@@ -154,6 +157,7 @@ class App {
   }
 
   renderShell() {
+    document.body.classList.remove('modal-open');
     const isLecturer = this.currentUser.role === 'lecturer';
     const conn = firebaseService.getConnectionStatus();
     const isLive = conn.mode === 'firebase';
@@ -461,8 +465,6 @@ class App {
         this.navigateTo(btn.dataset.notifRoute);
       });
     });
-
-    document.addEventListener('click', () => dropdown?.classList.remove('open'), { once: false });
 
     this.root.querySelector('#btn-logout')?.addEventListener('click', async () => {
       await firebaseService.logout();

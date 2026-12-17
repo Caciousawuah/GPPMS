@@ -223,7 +223,7 @@ class ContributionsModule {
                       <td>
                         <strong style="color: var(--primary-navy); display: block;">${escapeHtml(c.title)}</strong>
                         <span style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(c.description)}</span>
-                        ${c.reviewNote ? `<div style="font-size: 0.75rem; color: #475569; margin-top: 4px; font-style: italic;">Note: ${escapeHtml(c.reviewNote)}</div>` : ''}
+                        ${c.reviewNote ? `<div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; font-style: italic;">Note: ${escapeHtml(c.reviewNote)}</div>` : ''}
                       </td>
                       <td>
                         ${c.fileName ? (

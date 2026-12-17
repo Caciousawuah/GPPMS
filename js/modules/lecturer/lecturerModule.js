@@ -173,7 +173,7 @@ class LecturerModule {
               </select>
             </div>
           </div>
-          <div class="card-body" style="background-color: #f8fafc; padding: 1.25rem 0.75rem;">
+          <div class="card-body" style="background-color: var(--bg-elevated); padding: 1.25rem 0.75rem;">
             <div class="sms-phone-mockup">
               <div class="sms-phone-screen">
                 <div class="sms-phone-header">
@@ -191,7 +191,7 @@ class LecturerModule {
                     </div>
                   `).join('')}
                 </div>
-                <div style="padding: 0.5rem; text-align: center; background-color: #ffffff; border-top: 1px solid var(--border-color); font-size: 0.7rem; color: var(--text-muted);">
+                <div style="padding: 0.5rem; text-align: center; background-color: #ffffff; border-top: 1px solid #e2e8f0; font-size: 0.7rem; color: #475569;">
                   Option: ${currentSmsMode === 'consolidated' ? 'one consolidated report per session' : 'instant live alerts per member'}
                 </div>
               </div>
@@ -379,7 +379,7 @@ class LecturerModule {
             </div>
 
             <h4 style="color: var(--primary-navy); margin-bottom: 0.5rem;">2. Lecturer Assessment Recommendation</h4>
-            <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; background-color: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid var(--border-color);">
+            <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; background-color: var(--bg-elevated); padding: 1rem; border-radius: 6px; border: 1px solid var(--border-color);">
               Based on the 3-pillar accountability formula (Attendance + Contribution + Communication), student contribution records corroborate meeting presence.
               Students with attendance above 80% and approved work items demonstrated active collaboration. Students marked with Low Participation Warnings should be scheduled for academic review before final grading.
             </p>

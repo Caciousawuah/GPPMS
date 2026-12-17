@@ -138,7 +138,7 @@ class ReportService {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `GPPMS_${stats.group?.groupName.replace(/\s+/g, '_')}_Report.csv`);
+    link.setAttribute('download', `GPPMS_${(stats.group?.groupName || groupId).replace(/\s+/g, '_')}_Report.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
